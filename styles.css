@@ -838,7 +838,119 @@ input { font: inherit; color: inherit; }
 .contact-list__value { display: block; font-size: 17px; color: var(--text-strong); }
 .contact-list__link:hover .contact-list__value { color: #f08d68; }
 
-.form__intro { margin: 0 0 12px; color: var(--text); }
+.form__intro { margin: 0 0 16px; color: var(--text); }
+.form__intro-lead { font-size: 18px; font-weight: 600; color: var(--text-strong); }
+.form__intro-hint { display: block; margin-top: 4px; color: var(--text-muted); font-size: 15px; }
+
+/* ---------- Выбор площади и подарок ---------- */
+
+.area {
+  display: grid;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (min-width: 900px) {
+  .form .area { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+
+.area__picker { margin: 0; padding: 0; border: 0; min-width: 0; }
+.area__legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.area__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.area__option { position: relative; display: block; cursor: pointer; }
+.area__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+  pointer-events: none;
+}
+.area__chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  height: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(16, 15, 14, 0.85);
+  color: var(--text-strong);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.area__option:hover .area__chip { border-color: rgba(214, 207, 199, 0.55); }
+.area__input:focus-visible + .area__chip { outline: 2px solid var(--accent); outline-offset: 2px; }
+.area__input:checked + .area__chip {
+  border-color: var(--accent);
+  background: rgba(179, 84, 47, 0.22);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.gift {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid rgba(223, 118, 80, 0.5);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(179, 84, 47, 0.24), rgba(179, 84, 47, 0.06) 60%, rgba(179, 84, 47, 0)),
+    rgba(22, 20, 18, 0.94);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  animation: gift-in 0.35s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.gift[hidden] { display: none; }
+.gift.is-swap { animation: gift-swap 0.3s ease; }
+@media (min-width: 900px) {
+  /* на десктопе подарок стоит справа от выбора, по нижнему краю кнопок */
+  .gift { align-self: end; min-height: 58px; }
+}
+.gift__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px; height: 44px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(13, 12, 11, 0.5);
+}
+.gift__icon .icon { width: 22px; height: 22px; }
+.gift__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gift__label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.gift__title { font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--text-strong); }
+.gift__text { font-size: 14px; line-height: 1.4; color: var(--text); }
+.gift__text:empty { display: none; }
+
+@keyframes gift-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gift-swap {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 420px) {
+  .area__chip { font-size: 14px; padding: 8px 6px; }
+}
 
 .footer__social-link .icon { width: 18px; height: 18px; color: var(--accent); }
 .footer__social-link--accent { color: var(--accent); }

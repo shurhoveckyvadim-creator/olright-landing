@@ -22,6 +22,13 @@ const SITE_CONFIG = {
     living: '',                    // 'Кухня-гостиная с открытой лестницей'
     stair: ''                      // 'Деревянные ступени и стекло'
   },
+  // Подарки за выбор площади в форме. Ключ — value кнопки в index.html.
+  // ВРЕМЕННЫЕ тексты: заменить на согласованные с заказчиком.
+  gifts: {
+    'до 30 м²':          { title: 'Дизайн-проект санузла', text: 'Планировка, раскладка плитки и сантехники — бесплатно.' },
+    'до 70 м²':          { title: 'Скидка 10% на черновые материалы', text: 'Действует на материалы, закупаемые через нашу команду.' },
+    'до 100 м² и более': { title: 'Дизайн-проект всей квартиры', text: 'Планировки, развёртки и визуализации — в подарок к ремонту.' }
+  },
   form: {
     // Адрес рабочего канала для заявок (ваш обработчик, CRM-вебхук и т. п.).
     // Пока пусто — форма только проверяет ввод и ничего не отправляет.
@@ -402,6 +409,38 @@ const SITE_CONFIG = {
   const phoneInput = form.elements.phone;
   let triedSubmit = false;
 
+  /* Площадь (необязательно) и подарок за выбор */
+  const gift = form.querySelector('[data-gift]');
+  const giftTitle = gift.querySelector('[data-gift-title]');
+  const giftText = gift.querySelector('[data-gift-text]');
+
+  function selectedArea() {
+    const checked = form.querySelector('input[name="area"]:checked');
+    return checked ? checked.value : '';
+  }
+
+  function updateGift() {
+    const g = SITE_CONFIG.gifts[selectedArea()];
+    if (!g) { gift.hidden = true; return; }
+    const wasHidden = gift.hidden;
+    giftTitle.textContent = g.title;
+    giftText.textContent = g.text || '';
+    gift.hidden = false;
+    if (!wasHidden) {
+      // смена подарка: короткая вспышка вместо повторного «выезда»
+      gift.classList.remove('is-swap');
+      void gift.offsetWidth;
+      gift.classList.add('is-swap');
+    }
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'area') updateGift();
+  });
+  form.addEventListener('reset', function () {
+    setTimeout(updateGift, 0);
+  });
+
   function phoneDigits(value) {
     let d = value.replace(/\D/g, '');
     if (d.length === 10) d = '7' + d;
@@ -485,6 +524,11 @@ const SITE_CONFIG = {
     }
 
     const data = { name: nameInput.value.trim(), phone: formatPhone(phoneDigits(phoneInput.value)) };
+    const area = selectedArea();
+    if (area) {
+      data.area = area;
+      if (SITE_CONFIG.gifts[area]) data.gift = SITE_CONFIG.gifts[area].title;
+    }
 
     if (!SITE_CONFIG.form.endpoint) {
       // Демо: ничего не отправляем и не сохраняем
