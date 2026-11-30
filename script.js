@@ -145,6 +145,9 @@ const SITE_CONFIG = {
 
   // Натуральный размер изображений
   const PLAN = { w: 1536, h: 1024, fx: 772, fy: 110 }; // fx/fy — размер «4200» над балконом
+  // Кружок оси с выносной линией в верхнем левом углу листа (по x) и верх размерной линии «11400» (по y)
+  const PLAN_AXIS = { x0: 216, x1: 263, lineY: 81 };
+  const headerLogo = header.querySelector('.logo img');
   const TEX = { w: 1254, h: 1254 };
   const PLAN_RATIO = 0.29;   // план движется на 0,29 от пути интерфейса
   const TEX_RATIO = 0.1;     // текстура — медленнее всего
@@ -188,7 +191,26 @@ const SITE_CONFIG = {
     // Верх листа прозрачный, поэтому он может начинаться под шапкой, но не ниже её
     let oy = Math.min(focusY - PLAN.fy * s, phone ? headerH : -8);
     let ox = focusX - PLAN.fx * s;
-    ox = Math.min(-side, Math.max(vw + side - pw, ox)); // запас по бокам
+    const minX = vw + side - pw;
+    ox = Math.min(-side, Math.max(minX, ox)); // запас по бокам
+    if (!phone) {
+      // Зелёный кружок оси в верхнем левом углу листа не должен попадать на логотип:
+      // уводим его левее или правее логотипа — куда сдвиг меньше
+      const lr = headerLogo.getBoundingClientRect();
+      const gap = 20;
+      const left = ox + PLAN_AXIS.x0 * s;
+      const right = ox + PLAN_AXIS.x1 * s;
+      if (right > lr.left - gap && left < lr.right + gap) {
+        const toLeft = lr.left - gap - PLAN_AXIS.x1 * s;
+        const toRight = lr.right + gap - PLAN_AXIS.x0 * s;
+        const okLeft = toLeft >= minX;
+        const okRight = toRight <= -side;
+        if (okLeft && (!okRight || ox - toLeft <= toRight - ox)) ox = toLeft;
+        else if (okRight) ox = toRight;
+      }
+      // Размерная линия «11400» проходит под шапкой, а не через логотип
+      oy = Math.min(headerH, Math.max(oy, headerH - PLAN_AXIS.lineY * s));
+    }
     plan.style.width = pw + 'px';
     plan.style.height = ph + 'px';
     geo.planX = ox;
