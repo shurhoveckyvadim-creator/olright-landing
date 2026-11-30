@@ -156,8 +156,10 @@ const SITE_CONFIG = {
 
   function measure() {
     const vw = document.documentElement.clientWidth;
+    // Высота — по большому окну (фон 100lvh): на iPhone адресная строка прячется при прокрутке,
+    // и расчёт не должен от этого меняться, иначе фон прыгает
     const vh = Math.max(backdrop.clientHeight, window.innerHeight);
-    const scrollMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollMax = Math.max(0, document.documentElement.scrollHeight - vh);
     const moving = !reducedMotion.matches;
     geo.moving = moving;
 
@@ -228,10 +230,17 @@ const SITE_CONFIG = {
   }
 
   let measureFrame = 0;
-  function remeasure() {
+  let measuredKey = '';
+  function remeasure(e) {
     if (measureFrame) return;
     measureFrame = requestAnimationFrame(function () {
       measureFrame = 0;
+      // Пересчитываем, только если изменилась ширина, длина страницы или высота большого окна.
+      // Показ/скрытие адресной строки меняет лишь innerHeight — его пропускаем
+      const key = [document.documentElement.clientWidth, document.documentElement.scrollHeight,
+        backdrop.clientHeight, reducedMotion.matches].join('|');
+      if (key === measuredKey) return;
+      measuredKey = key;
       measure();
       render();
     });
