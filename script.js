@@ -149,8 +149,9 @@ const SITE_CONFIG = {
   const PLAN_RATIO = 0.29;   // план движется на 0,29 от пути интерфейса
   const TEX_RATIO = 0.1;     // текстура — медленнее всего
   const MAX_SCALE = 3.2;
+  const PHONE_SCALE = 0.85;   // масштаб плана на телефонах: крупнее — чертёж «давит» на экран
 
-  const geo = { planX: 0, planY: 0, planLimit: 0, texX: 0, texY: 0, texLimit: 0, moving: true };
+  const geo = { planX: 0, planY: 0, planLimit: 0, planRatio: PLAN_RATIO, texRatio: TEX_RATIO, texX: 0, texY: 0, texLimit: 0, moving: true };
 
   function measure() {
     const vw = document.documentElement.clientWidth;
@@ -164,19 +165,26 @@ const SITE_CONFIG = {
     const headerH = header.offsetHeight;
 
     // --- План: увеличенный фрагмент, «4200» под шапкой
+    const phone = vw < 700;
     const planTravel = moving ? PLAN_RATIO * scrollMax : 0;
-    const focusX = vw * (vw < 700 ? 0.785 : 0.66);
-    const focusY = headerH + 92; // «11400» и «4200» опускаются под шапку; на узких экранах сдвиг ограничен запасом сверху
-    let s = vw < 700 ? 1.2 : 1.15;
+    const focusX = vw * (phone ? 0.785 : 0.66);
+    const focusY = headerH + 92; // «11400» и «4200» — под шапкой, линии не пересекают контакты
+    let s = phone ? PHONE_SCALE : 1.15;
     s = Math.max(s, (vw + 2 * side) / PLAN.w);
-    // слой должен закрывать окно на всём пути смещения
-    s = Math.max(s, (vh + bottom + planTravel - focusY) / (PLAN.h - PLAN.fy));
+    if (phone) {
+      // Телефон: масштаб не раздуваем ради длины страницы — только закрываем экран,
+      // а скорость параллакса ниже уменьшается под доступный запас листа
+      s = Math.max(s, (vh + bottom - focusY) / (PLAN.h - PLAN.fy));
+    } else {
+      // слой должен закрывать окно на всём пути смещения
+      s = Math.max(s, (vh + bottom + planTravel - focusY) / (PLAN.h - PLAN.fy));
+    }
     s = Math.min(s, MAX_SCALE);
 
     const pw = PLAN.w * s;
     const ph = PLAN.h * s;
-    // запас сверху 8 px: выше начального положения план не сдвигается (смещение только вверх при прокрутке)
-    let oy = Math.min(focusY - PLAN.fy * s, -8);
+    // Верх листа прозрачный, поэтому он может начинаться под шапкой, но не ниже её
+    let oy = Math.min(focusY - PLAN.fy * s, phone ? headerH : -8);
     let ox = focusX - PLAN.fx * s;
     ox = Math.min(-side, Math.max(vw + side - pw, ox)); // запас по бокам
     plan.style.width = pw + 'px';
@@ -184,9 +192,13 @@ const SITE_CONFIG = {
     geo.planX = ox;
     geo.planY = oy;
     geo.planLimit = Math.max(0, oy + ph - vh - bottom); // смещение не открывает нижний край
+    // на всём пути прокрутки план успевает пройти не больше доступного запаса
+    geo.planRatio = scrollMax > 0 ? Math.min(PLAN_RATIO, geo.planLimit / scrollMax) : PLAN_RATIO;
 
     // --- Текстура: квадрат с запасом со всех сторон
-    const texTravel = moving ? TEX_RATIO * scrollMax : 0;
+    // текстура всегда медленнее плана
+    geo.texRatio = Math.min(TEX_RATIO, geo.planRatio * 0.5);
+    const texTravel = moving ? geo.texRatio * scrollMax : 0;
     const t = Math.max(vw + 2 * side, vh + texTravel + 2 * side);
     texture.style.width = t + 'px';
     texture.style.height = t + 'px';
@@ -197,8 +209,8 @@ const SITE_CONFIG = {
 
   function render() {
     const y = geo.moving ? Math.max(0, window.scrollY) : 0;
-    const py = geo.planY - Math.min(y * PLAN_RATIO, geo.planLimit);
-    const ty = geo.texY - Math.min(y * TEX_RATIO, geo.texLimit);
+    const py = geo.planY - Math.min(y * geo.planRatio, geo.planLimit);
+    const ty = geo.texY - Math.min(y * geo.texRatio, geo.texLimit);
     plan.style.transform = 'translate3d(' + geo.planX.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
     texture.style.transform = 'translate3d(' + geo.texX.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
   }
