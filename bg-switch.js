@@ -43,6 +43,8 @@
     'html[data-bg="navy"] .btn--ghost:hover{background:rgba(22,35,58,.6)}',
     'html[data-bg="navy"] .ig-card,html[data-bg="navy"] .gift{background:linear-gradient(135deg,rgba(179,84,47,.24),rgba(179,84,47,.06) 60%,rgba(179,84,47,0)),rgba(18,29,48,.94)}',
     'html[data-bg="navy"] .ig-card__icon,html[data-bg="navy"] .gift__icon{background:rgba(22,35,58,.5)}',
+    'html[data-bg="navy"] .wheel__dialog{background:radial-gradient(ellipse 90% 60% at 50% 38%,rgba(179,84,47,.2),rgba(179,84,47,0) 70%),rgba(18,29,48,.98)}',
+    'html[data-bg="navy"] .wheel__seg--b{fill:#1f3050}html[data-bg="navy"] .wheel__seg--b.is-win{fill:#2f4570}html[data-bg="navy"] .wheel__hub{background:#16233a}',
 
     /* --- Сама кнопка: по центру между логотипом и контактами --- */
     '.bgdemo{position:relative;flex:none;margin-left:auto}',

@@ -7,7 +7,7 @@
   <meta name="description" content="ОЛ’РАЙТ — команда по ремонту квартир. Демонстрационная версия лендинга.">
   <meta name="theme-color" content="#0d0c0b">
   <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <!-- ДЕМО для заказчика: выбор цвета фона. Перед выкладкой удалить эту строку и файл bg-switch.js -->
   <script src="bg-switch.js"></script>
 </head>
@@ -229,7 +229,7 @@
           </div>
 
           <p class="form__intro" id="form-intro"><strong class="form__intro-lead">Оставьте телефон для связи.</strong>
-            <span class="form__intro-hint">А если отметите площадь квартиры — подготовим к ремонту небольшой подарок.</span></p>
+            <span class="form__intro-hint">А если отметите площадь квартиры — прокрутите колесо подарков. Попытка одна, выпавший подарок закрепляется за вами.</span></p>
           <form class="form" data-form novalidate aria-labelledby="form-intro">
             <div class="area">
               <fieldset class="area__picker">
@@ -255,6 +255,7 @@
                   <span class="gift__label">Ваш подарок</span>
                   <span class="gift__title" data-gift-title></span>
                   <span class="gift__text" data-gift-text></span>
+                  <span class="gift__note">Закреплён за вами — назовите его при звонке</span>
                 </span>
               </div>
             </div>
@@ -294,8 +295,25 @@
   </footer>
 
   <p class="visually-hidden" id="demo-link-note">Демонстрационная ссылка: адрес ещё не задан.</p>
+  <div class="wheel" data-wheel hidden>
+    <div class="wheel__dialog" role="dialog" aria-modal="true" aria-labelledby="wheel-heading" tabindex="-1">
+      <p class="wheel__area" data-wheel-area></p>
+      <h2 class="wheel__heading" id="wheel-heading" data-wheel-heading aria-live="polite">Крутим колесо подарков…</h2>
+      <div class="wheel__stage">
+        <span class="wheel__pointer" aria-hidden="true"></span>
+        <svg class="wheel__disc" data-wheel-disc viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"></svg>
+        <span class="wheel__hub" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-gift"/></svg></span>
+      </div>
+      <div class="wheel__result" data-wheel-result hidden>
+        <span class="wheel__result-title" data-wheel-result-title></span>
+        <span class="wheel__result-text" data-wheel-result-text></span>
+      </div>
+      <button class="btn btn--wide wheel__close" type="button" data-wheel-close disabled>Колесо крутится…</button>
+    </div>
+  </div>
+
   <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
