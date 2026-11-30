@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ремонт квартир — ОЛ'РАЙТ</title>
+  <meta name="description" content="Ремонт квартир по смете: своя команда, дизайн-проект и техническая часть. Пришлите планировку — обсудим вашу квартиру.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0c0b">
+  <link rel="preload" href="assets/fonts/RobotoCondensed-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/GolosText-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4 3 11.2l6.2 2.1L18 7.5l-6.9 6.9.3 5.6 3-3.6 4 3.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5 12.2 19.3a5 5 0 0 1-7-7l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#tour">Перейти к содержанию</a>
+
+  <header class="hdr" data-hdr>
+    <div class="hdr__in">
+      <a class="logo" href="#top" aria-label="ОЛ'РАЙТ — на главную"><img src="assets/logo.png" alt="" width="780" height="364"></a>
+      <div class="hdr__act">
+        <a class="hdr__phone" href="tel:+70000000000" data-cfg="phone">+7 (000) 000-00-00</a>
+        <a class="icon-btn icon-btn--ring hdr__call" href="tel:+70000000000" data-cfg="phone" aria-label="Позвонить"><svg><use href="#i-phone"/></svg></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" data-burger><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="menu" id="menu" aria-label="Разделы страницы" hidden data-menu>
+      <a href="#tour"><span class="mono">01</span>Пройти по квартире</a>
+      <a href="#why"><span class="mono">02</span>Почему мы</a>
+      <a href="#faq"><span class="mono">03</span>Частые вопросы</a>
+      <a href="#order"><span class="mono">04</span>Прислать планировку</a>
+      <div class="menu__soc">
+        <a href="#" data-cfg="telegram"><svg><use href="#i-tg"/></svg>Telegram</a>
+        <a href="#" data-cfg="instagram"><svg><use href="#i-ig"/></svg>Instagram*</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. Первый экран -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__txt">
+          <p class="mono kicker">Лист 01</p>
+          <h1 class="h-display">Ремонт <em>квартир</em></h1>
+          <p class="hero__lead">Покажите планировку — расскажем, где в ней подводные камни.</p>
+          <div class="hero__cta">
+            <a class="btn btn--main" href="#order">Заказать звонок</a>
+            <p class="hero__alt">или <a href="#" data-cfg="telegram">пришлите план в Telegram ↗</a></p>
+          </div>
+        </div>
+
+        <div class="hero__plan" aria-label="План квартиры с отметками">
+          <div class="plan plan--hero">
+            <div class="plan__in">
+              <img class="plan__img" src="assets/plan.png" alt="" width="1140" height="730">
+              <a class="pin pin--sm" href="#tour" data-goto="01" style="left:86.1%;top:78.8%" aria-label="01 — санузел"><span>01</span></a>
+              <a class="pin pin--sm" href="#tour" data-goto="02" style="left:18.9%;top:78.1%" aria-label="02 — кухня"><span>02</span></a>
+              <a class="pin pin--sm" href="#tour" data-goto="03" style="left:49.8%;top:45.2%" aria-label="03 — гостиная"><span>03</span></a>
+              <a class="pin pin--sm" href="#tour" data-goto="04" style="left:80.9%;top:41.1%" aria-label="04 — спальня"><span>04</span></a>
+              <a class="pin pin--sm" href="#tour" data-goto="05" style="left:50%;top:84%" aria-label="05 — вся квартира"><span>05</span></a>
+            </div>
+          </div>
+          <p class="mono hero__hint">↓ Нажмите на точку</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Пройдите по квартире -->
+    <section class="sec tour" id="tour" aria-labelledby="tour-h">
+      <div class="wrap">
+        <header class="sec__hd">
+          <p class="mono kicker">Лист 02</p>
+          <h2 class="h-display" id="tour-h">Пройдите по <em>квартире</em></h2>
+          <p class="sec__sub">Нажмите на точку — покажем, на чём обычно экономят и чем это оборачивается.</p>
+        </header>
+
+        <div class="tour__stage" data-stage>
+          <div class="plan plan--tour">
+            <div class="plan__in" data-plan>
+              <img class="plan__img" src="assets/plan.png" alt="План двухкомнатной квартиры" width="1140" height="730">
+              <svg class="plan__rooms" viewBox="0 0 1140 730" aria-hidden="true">
+                <rect data-room="01" x="888" y="490" width="190" height="165"/>
+                <rect data-room="01" x="705" y="560" width="153" height="108"/>
+                <rect data-room="02" x="62" y="485" width="308" height="170"/>
+                <rect data-room="03" x="378" y="143" width="377" height="527"/>
+                <rect data-room="04" x="775" y="120" width="305" height="352"/>
+                <rect data-room="05" class="flat" x="40" y="100" width="1060" height="590"/>
+              </svg>
+              <button class="pin" type="button" data-pin="01" style="left:86.1%;top:78.8%" aria-controls="note-01" aria-pressed="false"><span>01</span><b class="sr">Санузел</b></button>
+              <button class="pin" type="button" data-pin="02" style="left:18.9%;top:78.1%" aria-controls="note-02" aria-pressed="false"><span>02</span><b class="sr">Кухня</b></button>
+              <button class="pin" type="button" data-pin="03" style="left:49.8%;top:45.2%" aria-controls="note-03" aria-pressed="false"><span>03</span><b class="sr">Гостиная</b></button>
+              <button class="pin" type="button" data-pin="04" style="left:80.9%;top:41.1%" aria-controls="note-04" aria-pressed="false"><span>04</span><b class="sr">Спальня</b></button>
+              <button class="pin" type="button" data-pin="05" style="left:50%;top:84%" aria-controls="note-05" aria-pressed="false"><span>05</span><b class="sr">Вся квартира</b></button>
+            </div>
+          </div>
+
+          <div class="notes" data-notes aria-live="polite">
+            <article class="note" id="note-01" data-note="01">
+              <p class="mono note__tag">01 / Санузел</p>
+              <h3>Трубы — до плитки, а не после</h3>
+              <p>Коммуникации прячем и проверяем под давлением до облицовки. Иначе любая течь означает разбитую плитку.</p>
+              <div class="video" role="img" aria-label="Место под короткий ролик"><svg><use href="#i-play"/></svg><span class="mono">Ролик появится скоро</span></div>
+            </article>
+            <article class="note" id="note-02" data-note="02">
+              <p class="mono note__tag">02 / Кухня</p>
+              <h3>Розетки под технику, а не под мебель</h3>
+              <p>Сначала решаем, где встанут плита, посудомойка и духовка, и только потом ведём электрику. Удлинители за фасадами не понадобятся.</p>
+              <div class="video" role="img" aria-label="Место под короткий ролик"><svg><use href="#i-play"/></svg><span class="mono">Ролик появится скоро</span></div>
+            </article>
+            <article class="note" id="note-03" data-note="03">
+              <p class="mono note__tag">03 / Гостиная</p>
+              <h3>Ровные стены можно проверить</h3>
+              <p>Принимаем каждый этап по правилу и уровню вместе с вами. Перекос видно до покраски, а не после.</p>
+              <div class="video" role="img" aria-label="Место под короткий ролик"><svg><use href="#i-play"/></svg><span class="mono">Ролик появится скоро</span></div>
+            </article>
+            <article class="note" id="note-04" data-note="04">
+              <p class="mono note__tag">04 / Спальня</p>
+              <h3>Тишина начинается с перегородок</h3>
+              <p>Шумоизоляцию закладываем в стены и пол на черновом этапе. Позже её не добавить без нового ремонта.</p>
+              <div class="video" role="img" aria-label="Место под короткий ролик"><svg><use href="#i-play"/></svg><span class="mono">Ролик появится скоро</span></div>
+            </article>
+            <article class="note" id="note-05" data-note="05">
+              <p class="mono note__tag">05 / Вся квартира</p>
+              <h3>Смета — до первого удара молотком</h3>
+              <p>Никаких пакетов «эконом» и «премиум». Считаем работы и материалы под вашу квартиру и согласуем до старта.</p>
+              <div class="video" role="img" aria-label="Место под короткий ролик"><svg><use href="#i-play"/></svg><span class="mono">Ролик появится скоро</span></div>
+            </article>
+          </div>
+
+          <svg class="leader" aria-hidden="true" data-leader><polyline points=""/><circle r="3"/></svg>
+        </div>
+
+        <div class="tour__dots" role="group" aria-label="Отметки на плане" data-dots>
+          <button type="button" data-pin="01" aria-label="01 — санузел"></button>
+          <button type="button" data-pin="02" aria-label="02 — кухня"></button>
+          <button type="button" data-pin="03" aria-label="03 — гостиная"></button>
+          <button type="button" data-pin="04" aria-label="04 — спальня"></button>
+          <button type="button" data-pin="05" aria-label="05 — вся квартира"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Почему мы -->
+    <section class="sec why" id="why" aria-labelledby="why-h">
+      <div class="wrap why__grid">
+        <header class="sec__hd">
+          <p class="mono kicker">Лист 03</p>
+          <h2 class="h-display" id="why-h">Почему <em>мы</em></h2>
+        </header>
+        <ol class="callouts">
+          <li><span class="mono">А</span><h3>Своя команда</h3><p>Проверенные мастера, а не случайные бригады.</p></li>
+          <li><span class="mono">Б</span><h3>Проект делаем сами</h3><p>Дизайн и техническая часть в одних руках.</p></li>
+          <li><span class="mono">В</span><h3>Считаем по смете</h3><p>Цена по вашей квартире, а не по пакету.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Вопросы -->
+    <section class="sec faq" id="faq" aria-labelledby="faq-h">
+      <div class="wrap faq__wrap">
+        <header class="sec__hd">
+          <p class="mono kicker">Лист 04 · Спецификация</p>
+          <h2 class="h-display" id="faq-h">Частые <em>вопросы</em></h2>
+        </header>
+        <div class="acc">
+          <details open><summary><span class="mono">В.01</span>Как рассчитывается стоимость?</summary><p>Составляем смету по объёму работ и выбранным материалам. Цену согласуем до начала работ.</p></details>
+          <details><summary><span class="mono">В.02</span>Сколько длится ремонт?</summary><p>Срок зависит от площади, состояния квартиры и перечня работ. График обсуждаем после знакомства с объектом.</p></details>
+          <details><summary><span class="mono">В.03</span>Кто закупает материалы?</summary><p>Порядок закупки согласуем до начала работ: какие позиции выбираете вы и где понадобится помощь команды.</p></details>
+          <details><summary><span class="mono">В.04</span>Можно ли работать по моему проекту?</summary><p>Пришлите планировку и чертежи. Обсудим решения и уточним состав работ.</p></details>
+          <details><summary><span class="mono">В.05</span>С чего начать ремонт?</summary><p>Оставьте телефон. На первом разговоре обсудим квартиру, ваши задачи и исходные материалы.</p></details>
+        </div>
+        <p class="mono faq__rev">Ред. 0 · черновик ответов для демо</p>
+      </div>
+    </section>
+
+    <!-- 5. Заявка -->
+    <section class="sec order" id="order" aria-labelledby="order-h">
+      <svg class="order__door" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 180H60V40M60 180A140 140 0 0 1 200 40" fill="none"/><path d="M0 180h20M60 180h140" fill="none"/></svg>
+      <div class="wrap order__grid">
+        <header class="sec__hd">
+          <p class="mono kicker">Лист 05 · Вход</p>
+          <h2 class="h-display" id="order-h">Пришлите <em>планировку</em></h2>
+          <p class="sec__sub">Разберём вашу квартиру так же, как эту. Достаточно телефона — остальное уточним в разговоре.</p>
+          <ul class="direct">
+            <li><a href="tel:+70000000000" data-cfg="phone"><svg><use href="#i-phone"/></svg><span><small class="mono">Телефон</small><span data-cfg-text="phone">+7 (000) 000-00-00</span></span></a></li>
+            <li><a href="#" data-cfg="telegram"><svg><use href="#i-tg"/></svg><span><small class="mono">Telegram</small>Написать сообщение</span></a></li>
+          </ul>
+        </header>
+
+        <form class="form" novalidate data-form>
+          <div class="fld">
+            <label for="f-phone">Телефон <i aria-hidden="true">*</i></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="e-phone">
+            <p class="err" id="e-phone" aria-live="polite"></p>
+          </div>
+          <div class="fld">
+            <label for="f-name">Имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="given-name">
+          </div>
+          <div class="fld-row">
+            <div class="fld">
+              <label for="f-area">Площадь, м²</label>
+              <input id="f-area" name="area" type="number" inputmode="decimal" min="5" max="1000" step="1">
+            </div>
+            <div class="fld">
+              <label for="f-rooms">Комнат</label>
+              <select id="f-rooms" name="rooms">
+                <option value="">—</option><option>Студия</option><option>1</option><option>2</option><option>3</option><option>4+</option>
+              </select>
+            </div>
+          </div>
+          <div class="fld">
+            <span class="lbl" id="file-l">План или фото</span>
+            <label class="file" for="f-file">
+              <svg><use href="#i-clip"/></svg><span data-file-name>Прикрепить файл</span>
+              <input id="f-file" name="plan" type="file" accept="image/*,.pdf" aria-labelledby="file-l">
+            </label>
+          </div>
+          <div class="fld fld--check">
+            <input id="f-ok" name="consent" type="checkbox" required aria-describedby="e-ok">
+            <label for="f-ok">Согласен на обработку персональных данных по <a href="#" data-demo>политике</a></label>
+            <p class="err" id="e-ok" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--main btn--full" type="submit">Заказать звонок</button>
+          <p class="form__status" role="status" data-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Подвал-штамп -->
+  <footer class="ftr">
+    <div class="wrap ftr__grid">
+      <div class="ftr__brand">
+        <img src="assets/logo.png" alt="ОЛ'РАЙТ" width="780" height="364">
+        <a class="ftr__phone" href="tel:+70000000000" data-cfg="phone" data-cfg-text="phone">+7 (000) 000-00-00</a>
+        <div class="ftr__soc">
+          <a href="#" data-cfg="telegram"><svg><use href="#i-tg"/></svg>Telegram</a>
+          <a href="#" data-cfg="instagram"><svg><use href="#i-ig"/></svg>Instagram*</a>
+        </div>
+      </div>
+      <table class="stamp mono">
+        <caption class="sr">Штамп</caption>
+        <tr><th>Разработал</th><td colspan="3">ОЛ'РАЙТ · ремонт квартир</td></tr>
+        <tr><th>Лист</th><td>1</td><th>Масштаб</th><td>1:1</td></tr>
+        <tr><th>Реквизиты</th><td colspan="3">появятся до запуска</td></tr>
+      </table>
+    </div>
+    <div class="wrap ftr__fine">
+      <a href="#" data-demo>Политика обработки данных</a>
+      <p>* Instagram принадлежит компании Meta, деятельность которой запрещена в РФ.</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <script src="script.js"></script>
+</body>
+</html>
