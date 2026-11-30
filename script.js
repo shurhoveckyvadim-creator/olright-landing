@@ -150,7 +150,7 @@ const SITE_CONFIG = {
   const TEX_RATIO = 0.1;     // текстура — медленнее всего
   const MAX_SCALE = 3.2;
   const PHONE_PLAN_RATIO = 0.2; // на телефонах план движется заметно; к концу страницы его нижний край поднимается
-  const PHONE_SCALE = 0.85;   // масштаб плана на телефонах: крупнее — чертёж «давит» на экран
+  const PHONE_SCALE = 0.65;   // масштаб плана на телефонах: крупнее — чертёж «давит» на экран
 
   const geo = { planX: 0, planY: 0, planLimit: 0, planRatio: PLAN_RATIO, texRatio: TEX_RATIO, texX: 0, texY: 0, texLimit: 0, moving: true };
 
@@ -173,9 +173,8 @@ const SITE_CONFIG = {
     let s = phone ? PHONE_SCALE : 1.15;
     s = Math.max(s, (vw + 2 * side) / PLAN.w);
     if (phone) {
-      // Телефон: масштаб не раздуваем ради длины страницы — только закрываем экран
-      // в начальном положении; к подвалу нижний край чертежа уходит вверх (лист прозрачный)
-      s = Math.max(s, (vh + bottom - focusY) / (PLAN.h - PLAN.fy));
+      // Телефон: чертёж не растягиваем на весь экран — лист прозрачный,
+      // его нижний край может закончиться над текстурой
     } else {
       // слой должен закрывать окно на всём пути смещения
       s = Math.max(s, (vh + bottom + planTravel - focusY) / (PLAN.h - PLAN.fy));

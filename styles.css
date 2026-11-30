@@ -709,7 +709,7 @@ input { font: inherit; color: inherit; }
 .hero__title-line { display: block; }
 /* На телефонах надпись скромнее, чтобы оставить воздух над кнопками */
 @media (max-width: 699px) {
-  .hero__title { font-size: clamp(44px, 14vw, 64px); }
+  .hero__title { font-size: clamp(36px, 11.5vw, 52px); }
 }
 .hero__title-line--accent { color: var(--accent); }
 
