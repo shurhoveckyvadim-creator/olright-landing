@@ -11,6 +11,7 @@ const SITE_CONFIG = {
     tel: ''                        // номер для звонка, например '+79001234567'
   },
   telegram: '',                    // например 'https://t.me/olright'
+  max: '',                         // мессенджер MAX, например 'https://max.ru/olright'
   instagram: {
     // Главный канал: сюда ведут кнопки «Написать в Instagram».
     profile: '',                   // профиль, например 'https://www.instagram.com/olright/'
@@ -88,6 +89,7 @@ const SITE_CONFIG = {
   const DEMO_TEXT = {
     phone: 'Демонстрационный номер: звонок будет доступен после указания реального телефона.',
     telegram: 'Демонстрационная ссылка: адрес Telegram ещё не задан.',
+    max: 'Демонстрационная ссылка: адрес MAX ещё не задан.',
     instagram: 'Демонстрационная ссылка: профиль Instagram ещё не задан.',
     'instagram-direct': 'Демонстрационная ссылка: адрес Instagram для сообщений ещё не задан.',
     post: 'Демонстрационная ссылка: адрес поста в Instagram ещё не задан.'
@@ -122,6 +124,9 @@ const SITE_CONFIG = {
   });
   document.querySelectorAll('[data-link="telegram"]').forEach(function (el) {
     applyLink(el, 'telegram', SITE_CONFIG.telegram);
+  });
+  document.querySelectorAll('[data-link="max"]').forEach(function (el) {
+    applyLink(el, 'max', SITE_CONFIG.max);
   });
   document.querySelectorAll('[data-link="instagram"]').forEach(function (el) {
     applyLink(el, 'instagram', SITE_CONFIG.instagram.profile);
@@ -456,6 +461,8 @@ const SITE_CONFIG = {
   const wheelClose = wheel.querySelector('[data-wheel-close]');
   const SVG_NS = 'http://www.w3.org/2000/svg';
   let spinning = false;
+  let wheelState = 'idle'; // idle — ждём нажатия «Крутить», done — подарок выпал
+  let pendingArea = '';
 
   function selectedArea() {
     const checked = form.querySelector('input[name="area"]:checked');
@@ -550,6 +557,12 @@ const SITE_CONFIG = {
     if (spinning) return;
     wheel.hidden = true;
     document.documentElement.classList.remove('is-wheel-open');
+    if (!won) {
+      // закрыли, не покрутив: снимаем выбор, чтобы колесо можно было открыть снова
+      areaInputs.forEach(function (input) { input.checked = false; });
+      applyWon();
+      return;
+    }
     applyWon();
     gift.classList.remove('is-swap');
     void gift.offsetWidth;
@@ -557,6 +570,23 @@ const SITE_CONFIG = {
     const checked = form.querySelector('input[name="area"]:checked');
     (checked ? checked.closest('label') : form).scrollIntoView({ block: 'nearest' });
     nameInput.focus({ preventScroll: true });
+  }
+
+  // Выбрали площадь: показываем колесо, крутит его сам клиент кнопкой
+  function prepareWheel(area) {
+    const list = SITE_CONFIG.gifts[area];
+    if (!list || !list.length) return;
+    pendingArea = area;
+    wheelState = 'idle';
+    drawWheel(list);
+    wheelArea.textContent = 'Площадь: ' + area;
+    wheelHeading.textContent = 'Колесо подарков';
+    wheelResult.hidden = true;
+    wheelClose.disabled = false;
+    wheelClose.textContent = 'Крутить колесо';
+    wheelDisc.style.transition = 'none';
+    wheelDisc.style.transform = 'rotate(0deg)';
+    openWheel();
   }
 
   function spin(area) {
@@ -570,28 +600,24 @@ const SITE_CONFIG = {
     areaInputs.forEach(function (input) { input.disabled = true; });
     areaBox.classList.add('is-locked');
 
-    drawWheel(list);
-    wheelArea.textContent = 'Площадь: ' + area;
     wheelHeading.textContent = 'Крутим колесо подарков…';
-    wheelResult.hidden = true;
     wheelClose.disabled = true;
     wheelClose.textContent = 'Колесо крутится…';
-    wheelDisc.style.transition = 'none';
-    wheelDisc.style.transform = 'rotate(0deg)';
     spinning = true;
-    openWheel();
+    wheelDialog.focus();
 
     const seg = 360 / list.length;
     const jitter = (Math.random() - 0.5) * seg * 0.6;
-    const target = 360 * 6 - (i * seg + seg / 2) - jitter;
-    const duration = reducedMotion.matches ? 0 : 5200;
+    const target = 360 * 4 - (i * seg + seg / 2) - jitter;
+    const duration = reducedMotion.matches ? 0 : 7000;
 
     setTimeout(function () {
       void wheelDisc.getBoundingClientRect();
-      wheelDisc.style.transition = duration ? 'transform ' + duration + 'ms cubic-bezier(0.12, 0.62, 0.1, 1)' : 'none';
+      wheelDisc.style.transition = duration ? 'transform ' + duration + 'ms cubic-bezier(0.3, 0.1, 0.12, 1)' : 'none';
       wheelDisc.style.transform = 'rotate(' + target.toFixed(2) + 'deg)';
       setTimeout(function () {
         spinning = false;
+        wheelState = 'done';
         const segEl = wheelDisc.querySelector('[data-seg="' + i + '"]');
         if (segEl) segEl.classList.add('is-win');
         wheelHeading.textContent = 'Ваш подарок!';
@@ -602,19 +628,23 @@ const SITE_CONFIG = {
         wheelClose.textContent = 'Забрать подарок';
         wheelClose.focus();
       }, duration + 150);
-    }, duration ? 450 : 0);
+    }, duration ? 60 : 0);
   }
 
   form.addEventListener('change', function (e) {
     if (e.target.name !== 'area') return;
     if (won) { applyWon(); return; } // попытка уже была
-    spin(e.target.value);
+    prepareWheel(e.target.value);
   });
   form.addEventListener('reset', function () {
     setTimeout(applyWon, 0);
   });
 
-  wheelClose.addEventListener('click', closeWheel);
+  wheelClose.addEventListener('click', function () {
+    if (spinning) return;
+    if (wheelState === 'idle' && !won) spin(pendingArea);
+    else closeWheel();
+  });
   wheel.addEventListener('click', function (e) {
     if (e.target === wheel) closeWheel();
   });

@@ -7,9 +7,9 @@
   <meta name="description" content="ОЛ’РАЙТ — команда по ремонту квартир. Демонстрационная версия лендинга.">
   <meta name="theme-color" content="#0d0c0b">
   <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <!-- ДЕМО для заказчика: выбор цвета фона. Перед выкладкой удалить эту строку и файл bg-switch.js -->
-  <script src="bg-switch.js"></script>
+  <script src="bg-switch.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -25,6 +25,10 @@
       <symbol id="i-telegram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20.6 4.2 3.4 10.9c-.7.3-.7 1.2 0 1.5l4.3 1.5 1.7 5.3c.2.6.9.8 1.4.4l2.5-2.2 4.4 3.2c.5.4 1.3.1 1.4-.5l2.8-14.6c.2-.8-.6-1.5-1.3-1.3z"/>
         <path d="m7.7 13.9 9.6-6.2-7.2 7.6-.6 3.7"/>
+      </symbol>
+      <symbol id="i-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.2 3.5c-4.8 0-8.4 3.5-8.4 8.2 0 1.9.5 3.6 1.1 5 .3.8.1 2.6-.4 3.7 1.5.2 3.3-.4 4.3-1.2 1 .5 2.1.8 3.4.8 4.8 0 8.3-3.6 8.3-8.3 0-4.7-3.6-8.2-8.3-8.2z"/>
+        <circle cx="12.1" cy="11.8" r="3.6"/>
       </symbol>
       <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M8.2 3.5H5.4c-1 0-1.8.8-1.7 1.8.6 8 7 14.4 15 15 1 .1 1.8-.7 1.8-1.7v-2.8c0-.7-.5-1.3-1.1-1.4l-3-.7c-.5-.1-1 0-1.4.4l-1.4 1.4a12.6 12.6 0 0 1-5.6-5.6L9.4 8.5c.4-.4.5-.9.4-1.4l-.7-3c-.1-.6-.7-1.1-1.4-1.1z"/>
@@ -46,6 +50,13 @@
   </div>
 
   <header class="header" id="top">
+    <a class="promo" href="#contacts">
+      <span class="promo__inner container">
+        <svg class="icon promo__icon" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg>
+        <span class="promo__text"><span class="promo__lead">Акция</span> Закажи ремонт — получи подарок</span>
+        <span class="promo__cta"><span class="promo__cta-text">Подробнее </span><span aria-hidden="true">→</span></span>
+      </span>
+    </a>
     <div class="header__inner container">
       <a class="logo" href="#top" aria-label="ОЛ’РАЙТ — в начало страницы">
         <img src="assets/logo.png" alt="" width="780" height="364">
@@ -56,6 +67,9 @@
         </a>
         <a class="social-icon" data-link="telegram" href="#" aria-label="Telegram ОЛ’РАЙТ">
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>
+        </a>
+        <a class="social-icon" data-link="max" href="#" aria-label="MAX ОЛ’РАЙТ">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg>
         </a>
         <a class="header__phone" data-link="phone" href="#">
           <svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
@@ -220,6 +234,12 @@
                 </a>
               </li>
               <li>
+                <a class="contact-list__link" data-link="max" href="#">
+                  <span class="contact-list__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-max"/></svg></span>
+                  <span><span class="contact-list__label">MAX</span><span class="contact-list__value">Написать сообщение</span></span>
+                </a>
+              </li>
+              <li>
                 <a class="contact-list__link" data-link="phone" href="#">
                   <span class="contact-list__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-phone"/></svg></span>
                   <span><span class="contact-list__label">Телефон</span><span class="contact-list__value" data-phone-text>+7 (000) 000-00-00</span></span>
@@ -228,8 +248,7 @@
             </ul>
           </div>
 
-          <p class="form__intro" id="form-intro"><strong class="form__intro-lead">Оставьте телефон для связи.</strong>
-            <span class="form__intro-hint">А если отметите площадь квартиры — прокрутите колесо подарков. Попытка одна, выпавший подарок закрепляется за вами.</span></p>
+          <p class="form__intro" id="form-intro"><strong class="form__intro-lead">Оставьте телефон для связи — получите подарок к вашему ремонту</strong></p>
           <form class="form" data-form novalidate aria-labelledby="form-intro">
             <div class="area">
               <fieldset class="area__picker">
@@ -298,7 +317,7 @@
   <div class="wheel" data-wheel hidden>
     <div class="wheel__dialog" role="dialog" aria-modal="true" aria-labelledby="wheel-heading" tabindex="-1">
       <p class="wheel__area" data-wheel-area></p>
-      <h2 class="wheel__heading" id="wheel-heading" data-wheel-heading aria-live="polite">Крутим колесо подарков…</h2>
+      <h2 class="wheel__heading" id="wheel-heading" data-wheel-heading aria-live="polite">Колесо подарков</h2>
       <div class="wheel__stage">
         <span class="wheel__pointer" aria-hidden="true"></span>
         <svg class="wheel__disc" data-wheel-disc viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"></svg>
@@ -308,12 +327,12 @@
         <span class="wheel__result-title" data-wheel-result-title></span>
         <span class="wheel__result-text" data-wheel-result-text></span>
       </div>
-      <button class="btn btn--wide wheel__close" type="button" data-wheel-close disabled>Колесо крутится…</button>
+      <button class="btn btn--wide wheel__close" type="button" data-wheel-close>Крутить колесо</button>
     </div>
   </div>
 
   <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

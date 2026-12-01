@@ -158,6 +158,77 @@ input { font: inherit; color: inherit; }
   .header.is-open { background: rgba(13, 12, 11, 0.78); backdrop-filter: blur(10px); }
 }
 
+/* Полоса акции над шапкой: ведёт к блоку контактов */
+.promo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: linear-gradient(90deg, #8f3f20, #b3542f 30%, #c8653c 50%, #b3542f 70%, #8f3f20);
+  color: var(--btn-text);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.promo::after { /* мягкий блик, пробегающий по полосе */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 40%;
+  background: linear-gradient(100deg, rgba(255, 244, 236, 0), rgba(255, 244, 236, 0.22), rgba(255, 244, 236, 0));
+  animation: promo-shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.promo__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  padding-block: 6px;
+}
+.promo__icon { width: 18px; height: 18px; animation: promo-gift 2.6s ease-in-out infinite; }
+.promo__lead {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(13, 12, 11, 0.28);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.promo__text { font-weight: 600; }
+.promo__cta {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 244, 236, 0.6);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.promo:hover .promo__cta { background: var(--btn-text); color: #8f3f20; }
+.promo:focus-visible { outline-offset: -3px; outline-color: var(--btn-text); }
+@keyframes promo-shine {
+  0%, 55% { transform: translateX(0); }
+  100% { transform: translateX(350%); }
+}
+@keyframes promo-gift {
+  0%, 70%, 100% { transform: rotate(0); }
+  76% { transform: rotate(-12deg); }
+  84% { transform: rotate(10deg); }
+  92% { transform: rotate(-5deg); }
+}
+@media (max-width: 479px) {
+  .promo__lead,
+  .promo__cta-text { display: none; }
+  .promo__inner { gap: 8px; }
+  .promo__cta { padding: 0 8px; font-size: 13px; }
+}
+
 .header__inner {
   display: flex;
   align-items: center;
@@ -277,7 +348,7 @@ input { font: inherit; color: inherit; }
   padding-bottom: clamp(36px, 5vw, 72px);
 }
 
-.section { padding-top: clamp(28px, 4vw, 64px); scroll-margin-top: 64px; }
+.section { padding-top: clamp(28px, 4vw, 64px); scroll-margin-top: 120px; }
 
 .section-title {
   margin: 0 0 clamp(16px, 2.4vw, 30px);
@@ -660,12 +731,15 @@ input { font: inherit; color: inherit; }
 
 /* На узких экранах номер — иконкой в кружке, текст остаётся для скринридера */
 @media (max-width: 479px) {
+  /* В шапке три мессенджера и номер — чуть ужимаем, чтобы всё влезло в 375px */
+  .header__inner { gap: 8px; }
+  .logo img { width: min(118px, 32vw); }
   .header__contacts { gap: 0; }
-  .social-icon { width: 40px; }
+  .social-icon { width: 34px; }
   .header__phone {
     justify-content: center;
     width: 40px; height: 40px; min-height: 0;
-    margin-left: 6px;
+    margin-left: 4px;
     border-radius: 50%;
   }
   .header__phone .icon--phone { display: block; }
