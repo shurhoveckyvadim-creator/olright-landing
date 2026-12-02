@@ -112,7 +112,7 @@
     var wrap = document.createElement('div');
     wrap.className = 'bgdemo';
     wrap.innerHTML =
-      '<button class="bgdemo__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bgdemo-menu" aria-label="Выбор цвета фона">' +
+      '<button class="bgdemo__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bgdemo-menu" aria-label="Выбор цвета фона" title="Цвет фона">' +
         '<span class="bgdemo__dot" aria-hidden="true"></span>' +
         '<span class="bgdemo__label">Цвет фона</span>' +
         '<span class="bgdemo__caret" aria-hidden="true"></span>' +

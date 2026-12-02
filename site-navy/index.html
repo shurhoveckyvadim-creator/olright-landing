@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ремонт квартир — ОЛ’РАЙТ</title>
-  <meta name="description" content="ОЛ’РАЙТ — команда по ремонту квартир. Демонстрационная версия лендинга.">
+  <title>Ремонт квартир в Краснодаре — ОЛ’РАЙТ</title>
+  <meta name="description" content="ОЛ’РАЙТ — команда по ремонту квартир в Краснодаре. Демонстрационная версия лендинга.">
   <meta name="theme-color" content="#16233a">
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=8">
-  <link rel="stylesheet" href="navy.css">
+  <link rel="stylesheet" href="zamer/fonts.css">
+  <link rel="stylesheet" href="navy.css?v=2">
   <!-- ДЕМО для заказчика: выбор цвета фона. Перед выкладкой удалить эту строку и файл bg-switch.js -->
-  <script src="bg-switch.js?v=3"></script>
+  <script src="bg-switch.js?v=4"></script>
   <script src="plan-toggle.js" defer></script>
 </head>
 <body>
@@ -101,25 +102,27 @@
           <h1 class="hero__title" id="hero-title">
             <span class="hero__title-line">Ремонт</span>
             <span class="hero__title-line hero__title-line--accent">квартир</span>
+            <span class="hero__location">Краснодар</span>
             <span class="visually-hidden"> — ОЛ’РАЙТ</span>
           </h1>
-          <div class="hero__actions">
-            <a class="btn" href="#form-intro">Заказать звонок</a>
-            <a class="btn btn--ghost btn--instagram" data-link="instagram-direct" href="#">
-              <svg class="icon icon--btn" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>
-              Написать в Instagram
-            </a>
-          </div>
+          <ul class="hero__benefits">
+            <li>Гарантия</li>
+            <li>Скидки</li>
+          </ul>
+          <a class="btn hero__cta-button" href="#form-intro">Заказать звонок</a>
         </div>
         <a class="hero__project" href="#details">
-          <img src="assets/living-room.jpg" width="1400" height="900" alt="Кухня-гостиная с открытой деревянной лестницей" fetchpriority="high">
-          <span class="hero__project-link">Смотреть работы</span>
+          <img src="assets/living-room.jpg" width="1400" height="900" alt="" fetchpriority="high">
+          <span class="hero__project-caption">
+            <strong>Кухня-гостиная с открытой лестницей</strong>
+            <span class="hero__project-link">Смотреть работы</span>
+          </span>
         </a>
       </div>
       <div class="preview-controls" data-preview-controls aria-label="Настройки предпросмотра">
-        <button class="plan-toggle" type="button" aria-pressed="true" data-plan-toggle hidden>
+        <button class="plan-toggle" type="button" aria-label="Чертёж" title="Показать или скрыть чертёж" aria-pressed="true" data-plan-toggle hidden>
           <span class="plan-toggle__mark" aria-hidden="true"></span>
-          Чертёж
+          <span class="plan-toggle__label" aria-hidden="true">Чертёж</span>
         </button>
       </div>
     </section>
