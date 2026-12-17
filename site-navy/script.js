@@ -1,28 +1,10 @@
-/* ОЛ’РАЙТ — демо-лендинг. Без зависимостей. */
-
-/* =====================================================================
-   КОНФИГУРАЦИЯ — меняйте контакты и ссылки только здесь.
-   Пустая строка = адрес ещё не задан: ссылка работает в демо-режиме
-   (показывает уведомление и никуда не переходит).
-   ===================================================================== */
 const SITE_CONFIG = {
-  phone: {
-    display: '+7 (000) 000-00-00', // как номер выглядит на странице
-    tel: ''                        // номер для звонка, например '+79001234567'
-  },
-  telegram: '',                    // например 'https://t.me/olright'
-  max: '',                         // мессенджер MAX, например 'https://max.ru/olright'
-  instagram: {
-    // Главный канал: сюда ведут кнопки «Написать в Instagram».
-    profile: '',                   // профиль, например 'https://www.instagram.com/olright/'
-    direct: ''                     // личные сообщения, например 'https://ig.me/m/olright'
-                                   // (если пусто — кнопки ведут на profile)
-  },
-  posts: {                         // ссылка на конкретный пост для каждого слайда
-    kitchen: '',                   // 'Кухня в глубине гостиной'
-    living: '',                    // 'Кухня-гостиная с открытой лестницей'
-    stair: ''                      // 'Деревянные ступени и стекло'
-  },
+  phone: '+7 (993) 317-45-83',
+  email: 'ol.right.krd@yandex.ru',
+  telegram: 'https://t.me/+79933174583',
+  whatsapp: 'https://wa.me/79933174583',
+  max: '',
+  instagram: 'https://www.instagram.com/olright_krd?evlk=MWxyYjh0eXppbmdxMQ==',
   // Колесо подарков в форме: выбор площади → колесо → случайный подарок.
   // Ключ — value кнопки площади в index.html. Для каждой площади — список секторов колеса
   // (лучше 6 или 8, чтобы цвета чередовались ровно).
@@ -58,11 +40,6 @@ const SITE_CONFIG = {
       { short: 'Сборка\nкухни',          title: 'Сборка и установка кухни',         text: 'Соберём и установим кухонный гарнитур без оплаты работ.', weight: 2 }
     ]
   },
-  form: {
-    // Адрес рабочего канала для заявок (ваш обработчик, CRM-вебхук и т. п.).
-    // Пока пусто — форма только проверяет ввод и ничего не отправляет.
-    endpoint: ''
-  }
 };
 
 (function () {
@@ -72,75 +49,26 @@ const SITE_CONFIG = {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------------- Уведомление ---------------- */
 
-  const toast = document.querySelector('[data-toast]');
-  let toastTimer = 0;
-  function showToast(text) {
-    if (!toast) return;
-    toast.textContent = text;
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
-  }
-
-  /* ---------------- Ссылки из конфигурации ---------------- */
-
-  const DEMO_TEXT = {
-    phone: 'Демонстрационный номер: звонок будет доступен после указания реального телефона.',
-    telegram: 'Демонстрационная ссылка: адрес Telegram ещё не задан.',
-    max: 'Демонстрационная ссылка: адрес MAX ещё не задан.',
-    instagram: 'Демонстрационная ссылка: профиль Instagram ещё не задан.',
-    'instagram-direct': 'Демонстрационная ссылка: адрес Instagram для сообщений ещё не задан.',
-    post: 'Демонстрационная ссылка: адрес поста в Instagram ещё не задан.'
+  const contacts = {
+    phone: 'tel:' + SITE_CONFIG.phone.replace(/[^+0-9]/g, ''),
+    email: 'mailto:' + SITE_CONFIG.email,
+    telegram: SITE_CONFIG.telegram,
+    whatsapp: SITE_CONFIG.whatsapp,
+    max: SITE_CONFIG.max,
+    instagram: SITE_CONFIG.instagram
   };
-
-  function applyLink(el, kind, url) {
-    if (url) {
-      el.href = kind === 'phone' ? 'tel:' + url.replace(/[^\d+]/g, '') : url;
-      el.removeAttribute('data-demo');
-      el.removeAttribute('aria-describedby');
-      if (kind === 'phone') {
-        el.removeAttribute('target');
-        el.removeAttribute('rel');
-      } else {
-        el.target = '_blank';
-        el.rel = 'noopener noreferrer';
-      }
-    } else {
-      el.href = '#';
-      el.setAttribute('data-demo', kind);
-      el.setAttribute('aria-describedby', 'demo-link-note');
-      el.removeAttribute('target');
-      el.removeAttribute('rel');
+  document.querySelectorAll('[data-phone-text]').forEach(el => el.textContent = SITE_CONFIG.phone);
+  document.querySelectorAll('[data-email]').forEach(el => el.textContent = SITE_CONFIG.email);
+  document.querySelectorAll('[data-link]').forEach(el => {
+    const href = contacts[el.dataset.link];
+    el.hidden = !href;
+    if (!href) return;
+    el.href = href;
+    if (href.startsWith('https:')) {
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
     }
-  }
-
-  document.querySelectorAll('[data-phone-text]').forEach(function (el) {
-    el.textContent = SITE_CONFIG.phone.display;
-  });
-  document.querySelectorAll('[data-link="phone"]').forEach(function (el) {
-    applyLink(el, 'phone', SITE_CONFIG.phone.tel);
-  });
-  document.querySelectorAll('[data-link="telegram"]').forEach(function (el) {
-    applyLink(el, 'telegram', SITE_CONFIG.telegram);
-  });
-  document.querySelectorAll('[data-link="max"]').forEach(function (el) {
-    applyLink(el, 'max', SITE_CONFIG.max);
-  });
-  document.querySelectorAll('[data-link="instagram"]').forEach(function (el) {
-    applyLink(el, 'instagram', SITE_CONFIG.instagram.profile);
-  });
-  document.querySelectorAll('[data-link="instagram-direct"]').forEach(function (el) {
-    applyLink(el, 'instagram-direct', SITE_CONFIG.instagram.direct || SITE_CONFIG.instagram.profile);
-  });
-
-  // Демо-ссылки: при активации показываем пометку и никуда не переходим
-  document.addEventListener('click', function (e) {
-    const link = e.target.closest && e.target.closest('a[data-demo]');
-    if (!link) return;
-    e.preventDefault();
-    showToast(DEMO_TEXT[link.getAttribute('data-demo')] || 'Демонстрационная ссылка.');
   });
 
   /* ---------------- Шапка и меню ---------------- */
@@ -177,147 +105,8 @@ const SITE_CONFIG = {
     header.classList.toggle('is-scrolled', window.scrollY > 8);
   }
 
-  /* ---------------- Параллакс ---------------- */
-
-  const backdrop = document.querySelector('.backdrop');
-  const texture = document.querySelector('.backdrop__graphite');
-  const plan = document.querySelector('.backdrop__plan');
-
-  // Натуральный размер изображений
-  const PLAN = { w: 1536, h: 1024, fx: 772, fy: 110 }; // fx/fy — размер «4200» над балконом
-  // Кружок оси с выносной линией в верхнем левом углу листа (по x) и верх размерной линии «11400» (по y)
-  const PLAN_AXIS = { x0: 216, x1: 263, lineY: 81 };
-  const headerLogo = header.querySelector('.logo img');
-  const TEX = { w: 1254, h: 1254 };
-  const PLAN_RATIO = 0.29;   // план движется на 0,29 от пути интерфейса
-  const TEX_RATIO = 0.1;     // текстура — медленнее всего
-  const MAX_SCALE = 3.2;
-  const PHONE_PLAN_RATIO = 0.2; // на телефонах план движется заметно; к концу страницы его нижний край поднимается
-  const PHONE_SCALE = 0.65;   // масштаб плана на телефонах: крупнее — чертёж «давит» на экран
-
-  const geo = { planX: 0, planY: 0, planLimit: 0, planRatio: PLAN_RATIO, texRatio: TEX_RATIO, texX: 0, texY: 0, texLimit: 0, moving: true };
-
-  function measure() {
-    const vw = document.documentElement.clientWidth;
-    // Высота — по большому окну (фон 100lvh): на iPhone адресная строка прячется при прокрутке,
-    // и расчёт не должен от этого меняться, иначе фон прыгает
-    const vh = Math.max(backdrop.clientHeight, window.innerHeight);
-    const scrollMax = Math.max(0, document.documentElement.scrollHeight - vh);
-    const moving = !reducedMotion.matches;
-    geo.moving = moving;
-
-    const side = Math.round(Math.max(24, vw * 0.04)); // запас по бокам
-    const bottom = 64;                                 // запас снизу
-    const headerH = header.offsetHeight;
-
-    // --- План: увеличенный фрагмент, «4200» под шапкой
-    const phone = vw < 700;
-    const planTravel = moving ? PLAN_RATIO * scrollMax : 0;
-    const focusX = vw * (phone ? 0.785 : 0.66);
-    const focusY = headerH + 92; // «11400» и «4200» — под шапкой, линии не пересекают контакты
-    let s = phone ? PHONE_SCALE : 1.15;
-    s = Math.max(s, (vw + 2 * side) / PLAN.w);
-    if (phone) {
-      // Телефон: чертёж не растягиваем на весь экран — лист прозрачный,
-      // его нижний край может закончиться над текстурой
-    } else {
-      // слой должен закрывать окно на всём пути смещения
-      s = Math.max(s, (vh + bottom + planTravel - focusY) / (PLAN.h - PLAN.fy));
-    }
-    s = Math.min(s, MAX_SCALE);
-
-    const pw = PLAN.w * s;
-    const ph = PLAN.h * s;
-    // Верх листа прозрачный, поэтому он может начинаться под шапкой, но не ниже её
-    let oy = Math.min(focusY - PLAN.fy * s, phone ? headerH : -8);
-    let ox = focusX - PLAN.fx * s;
-    const minX = vw + side - pw;
-    ox = Math.min(-side, Math.max(minX, ox)); // запас по бокам
-    if (!phone) {
-      // Зелёный кружок оси в верхнем левом углу листа не должен попадать на логотип:
-      // уводим его левее или правее логотипа — куда сдвиг меньше
-      const lr = headerLogo.getBoundingClientRect();
-      const gap = 20;
-      const left = ox + PLAN_AXIS.x0 * s;
-      const right = ox + PLAN_AXIS.x1 * s;
-      if (right > lr.left - gap && left < lr.right + gap) {
-        const toLeft = lr.left - gap - PLAN_AXIS.x1 * s;
-        const toRight = lr.right + gap - PLAN_AXIS.x0 * s;
-        const okLeft = toLeft >= minX;
-        const okRight = toRight <= -side;
-        if (okLeft && (!okRight || ox - toLeft <= toRight - ox)) ox = toLeft;
-        else if (okRight) ox = toRight;
-      }
-      // Размерная линия «11400» проходит под шапкой, а не через логотип
-      oy = Math.min(headerH, Math.max(oy, headerH - PLAN_AXIS.lineY * s));
-    }
-    plan.style.width = pw + 'px';
-    plan.style.height = ph + 'px';
-    geo.planX = ox;
-    geo.planY = oy;
-    if (phone) {
-      geo.planRatio = PHONE_PLAN_RATIO;
-      geo.planLimit = Infinity;
-    } else {
-      geo.planLimit = Math.max(0, oy + ph - vh - bottom); // смещение не открывает нижний край
-      // на всём пути прокрутки план успевает пройти не больше доступного запаса
-      geo.planRatio = scrollMax > 0 ? Math.min(PLAN_RATIO, geo.planLimit / scrollMax) : PLAN_RATIO;
-    }
-
-    // --- Текстура: квадрат с запасом со всех сторон
-    // текстура всегда медленнее плана
-    geo.texRatio = Math.min(TEX_RATIO, geo.planRatio * 0.5);
-    const texTravel = moving ? geo.texRatio * scrollMax : 0;
-    const t = Math.max(vw + 2 * side, vh + texTravel + 2 * side);
-    texture.style.width = t + 'px';
-    texture.style.height = t + 'px';
-    geo.texX = (vw - t) / 2;
-    geo.texY = -side;
-    geo.texLimit = Math.max(0, t - side - vh - side / 2);
-  }
-
-  function render() {
-    const y = geo.moving ? Math.max(0, window.scrollY) : 0;
-    const py = geo.planY - Math.min(y * geo.planRatio, geo.planLimit);
-    const ty = geo.texY - Math.min(y * geo.texRatio, geo.texLimit);
-    plan.style.transform = 'translate3d(' + geo.planX.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
-    texture.style.transform = 'translate3d(' + geo.texX.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
-  }
-
-  let frame = 0;
-  function onScroll() {
-    updateHeader();
-    if (!geo.moving || frame) return;
-    frame = requestAnimationFrame(function () { frame = 0; render(); });
-  }
-
-  let measureFrame = 0;
-  let measuredKey = '';
-  function remeasure(e) {
-    if (measureFrame) return;
-    measureFrame = requestAnimationFrame(function () {
-      measureFrame = 0;
-      // Пересчитываем, только если изменилась ширина, длина страницы или высота большого окна.
-      // Показ/скрытие адресной строки меняет лишь innerHeight — его пропускаем
-      const key = [document.documentElement.clientWidth, document.documentElement.scrollHeight,
-        backdrop.clientHeight, reducedMotion.matches].join('|');
-      if (key === measuredKey) return;
-      measuredKey = key;
-      measure();
-      render();
-    });
-  }
-
-  measure();
-  render();
   updateHeader();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', remeasure);
-  window.addEventListener('orientationchange', remeasure);
-  window.addEventListener('load', remeasure);
-  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(document.body);
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', remeasure);
-  else if (reducedMotion.addListener) reducedMotion.addListener(remeasure);
+  window.addEventListener('scroll', updateHeader, { passive: true });
 
   /* ---------------- Слайдер «Наши работы» ---------------- */
 
@@ -333,7 +122,6 @@ const SITE_CONFIG = {
   const cards = Array.prototype.slice.call(gallery.querySelectorAll('[data-card]'));
   const dots = Array.prototype.slice.call(gallery.querySelectorAll('[data-dot]'));
   const panels = Array.prototype.slice.call(gallery.querySelectorAll('[data-panel]'));
-  const postLink = gallery.querySelector('[data-post-link]');
   const slideStatus = gallery.querySelector('[data-slide-status]');
   const n = SLIDES.length;
   let active = 1; // в центре — living-room.jpg
@@ -363,7 +151,6 @@ const SITE_CONFIG = {
       panel.classList.toggle('is-active', i === active);
     });
     const slide = SLIDES[active];
-    applyLink(postLink, 'post', SITE_CONFIG.posts[slide.key]);
     if (fromUser) slideStatus.textContent = 'Фото ' + (active + 1) + ' из ' + n + ': ' + slide.title;
   }
 
@@ -430,7 +217,6 @@ const SITE_CONFIG = {
       btn.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
       btn.closest('.accordion__item').classList.toggle('is-open', open);
-      remeasure(); // высота страницы изменилась — пересчитываем запас фона
     });
   });
 
@@ -709,21 +495,6 @@ const SITE_CONFIG = {
     if (!validatePhone()) phoneInput.value = formatPhone(phoneDigits(phoneInput.value));
   });
 
-  /**
-   * Подключение реальной отправки заявки.
-   * Задайте SITE_CONFIG.form.endpoint и при необходимости поменяйте формат запроса.
-   * В демо-режиме (endpoint пуст) функция не вызывается — данные никуда не уходят.
-   */
-  function sendLead(data) {
-    return fetch(SITE_CONFIG.form.endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-    });
-  }
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     triedSubmit = true;
@@ -747,27 +518,12 @@ const SITE_CONFIG = {
       if (won && won.area === area) data.gift = won.title;
     }
 
-    if (!SITE_CONFIG.form.endpoint) {
-      // Демо: ничего не отправляем и не сохраняем
-      form.reset();
-      triedSubmit = false;
-      status.classList.add('is-ok');
-      status.textContent = 'Демо-форма: данные проверены. Отправка будет доступна после подключения рабочего канала.';
-      return;
-    }
-
-    const submit = form.querySelector('[type="submit"]');
-    submit.disabled = true;
-    status.textContent = 'Отправляем…';
-    sendLead(data).then(function () {
-      form.reset();
-      triedSubmit = false;
-      status.classList.add('is-ok');
-      status.textContent = 'Спасибо! Заявка отправлена, мы перезвоним.';
-    }).catch(function () {
-      status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.';
-    }).then(function () {
-      submit.disabled = false;
-    });
+    const lines = ['Здравствуйте! Перезвоните мне, пожалуйста.', data.name, data.phone];
+    if (data.area) lines.push('Площадь квартиры — ' + data.area);
+    if (data.gift) lines.push('Подарок — ' + data.gift);
+    const draft = contacts.email + '?subject=' + encodeURIComponent('Заявка на обратный звонок')
+      + '&body=' + encodeURIComponent(lines.join('\r\n'));
+    status.textContent = 'Отправьте письмо в почтовом приложении. Если оно не открылось, напишите на ' + SITE_CONFIG.email + ' или позвоните по номеру ' + SITE_CONFIG.phone + '.';
+    window.location.href = draft;
   });
 })();

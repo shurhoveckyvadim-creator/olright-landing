@@ -4,15 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ремонт квартир в Краснодаре — ОЛ’РАЙТ</title>
-  <meta name="description" content="ОЛ’РАЙТ — команда по ремонту квартир в Краснодаре. Демонстрационная версия лендинга.">
-  <meta name="theme-color" content="#16233a">
+  <meta name="description" content="ОЛ’РАЙТ — команда по ремонту квартир в Краснодаре. Посмотрите наши работы, обсудите планировку и закажите обратный звонок.">
+  <meta name="theme-color" content="#0d0c0b">
   <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="navy.css?v=2">
-  <!-- ДЕМО для заказчика: выбор цвета фона. Перед выкладкой удалить эту строку и файл bg-switch.js -->
-  <script src="bg-switch.js?v=4"></script>
-  <script src="plan-toggle.js" defer></script>
+  <link rel="stylesheet" href="navy.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -20,6 +17,12 @@
   <!-- Иконки: линейные значки в стиле сайта, цвет берут из currentColor -->
   <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" d="M2 22l1.5-5A10 10 0 1 1 7 20.7L2 22zm2.4-2.4 3-0.8a8.3 8.3 0 1 0-2.1-2.1z"/>
+        <path d="M8 7q-2 2 0 5 2 3 6 4.5 3 1 3.3-2l-3-1.6-1.3 1.4q-2.3-1-3.5-3.4l1.1-1.3-1.3-3z"/>
+      </symbol>
+      <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17V6q0-2 2-2h12q2 0 2 2v10q0 2-2 2H9l-5 3zM8 9h8M8 13h5"/></symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/>
         <circle cx="12" cy="12" r="3.9"/>
@@ -46,14 +49,12 @@
     </defs>
   </svg>
 
-  <!-- Сквозной параллакс: текстура и план — отдельные слои под интерфейсом -->
   <div class="backdrop" aria-hidden="true">
     <img class="backdrop__graphite" src="assets/graphite.png" alt="" width="1254" height="1254" decoding="async">
-    <img class="backdrop__plan" src="assets/apartment-plan.png?v=2" alt="" width="1536" height="1024" decoding="async">
   </div>
 
   <header class="header" id="top">
-    <a class="promo" href="#contacts">
+    <a class="promo" href="#form-intro">
       <span class="promo__inner container">
         <svg class="icon promo__icon" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg>
         <span class="promo__text"><span class="promo__lead">Акция</span> Закажи ремонт — получи подарок</span>
@@ -65,18 +66,12 @@
         <img src="assets/logo.png" alt="" width="780" height="364">
       </a>
       <div class="header__contacts">
-        <a class="social-icon social-icon--instagram" data-link="instagram" href="#" aria-label="Instagram ОЛ’РАЙТ">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>
-        </a>
-        <a class="social-icon" data-link="telegram" href="#" aria-label="Telegram ОЛ’РАЙТ">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>
-        </a>
-        <a class="social-icon" data-link="max" href="#" aria-label="MAX ОЛ’РАЙТ">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg>
-        </a>
+          <a class="social-icon" data-link="telegram" href="#" hidden aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a>
+          <a class="social-icon" data-link="whatsapp" href="#" hidden aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
+          <a class="social-icon" data-link="max" href="#" hidden aria-label="MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></a>
         <a class="header__phone" data-link="phone" href="#">
           <svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
-          <span class="header__phone-text" data-phone-text>+7 (000) 000-00-00</span>
+          <span class="header__phone-text" data-phone-text>+7 (993) 317-45-83</span>
         </a>
       </div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню">
@@ -89,8 +84,8 @@
       <ul class="menu__list container">
         <li><a class="menu__link" href="#details">Наши работы</a></li>
         <li><a class="menu__link" href="#faq">Частые вопросы</a></li>
-        <li><a class="menu__link" href="#contacts">Контакты</a></li>
-        <li><a class="menu__link menu__link--instagram" data-link="instagram-direct" href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Написать в Instagram <span aria-hidden="true">↗</span></a></li>
+        <li><a class="menu__link" href="#contacts">Связаться с нами</a></li>
+        <li><a class="menu__link menu__link--instagram" data-link="instagram" href="#">Наши работы в Instagram ↗</a></li>
       </ul>
     </nav>
   </header>
@@ -102,12 +97,12 @@
           <h1 class="hero__title" id="hero-title">
             <span class="hero__title-line">Ремонт</span>
             <span class="hero__title-line hero__title-line--accent">квартир</span>
-            <span class="hero__location">Краснодар</span>
             <span class="visually-hidden"> — ОЛ’РАЙТ</span>
           </h1>
           <ul class="hero__benefits">
+            <li>Договор</li>
+            <li>Срок</li>
             <li>Гарантия</li>
-            <li>Скидки</li>
           </ul>
           <a class="btn hero__cta-button" href="#form-intro">Заказать звонок</a>
         </div>
@@ -118,12 +113,6 @@
             <span class="hero__project-link">Смотреть работы</span>
           </span>
         </a>
-      </div>
-      <div class="preview-controls" data-preview-controls aria-label="Настройки предпросмотра">
-        <button class="plan-toggle" type="button" aria-label="Чертёж" title="Показать или скрыть чертёж" aria-pressed="true" data-plan-toggle hidden>
-          <span class="plan-toggle__mark" aria-hidden="true"></span>
-          <span class="plan-toggle__label" aria-hidden="true">Чертёж</span>
-        </button>
       </div>
     </section>
 
@@ -156,7 +145,7 @@
           </div>
 
           <!-- Подписи всех слайдов лежат в одной ячейке сетки: высота блока не прыгает при смене слайда -->
-          <a class="gallery__caption" data-post-link data-link="post" href="#">
+          <a class="gallery__caption" data-link="instagram" href="#">
             <div class="gallery__panels">
               <div class="gallery__panel" data-panel="0">
                 <h3 class="gallery__title">Кухня в глубине гостиной <span class="gallery__arrow" aria-hidden="true">↗</span></h3>
@@ -171,6 +160,7 @@
                 <h3 class="gallery__title">Деревянные ступени и стекло <span class="gallery__arrow" aria-hidden="true">↗</span></h3>
                 <p>Деревянные ступени крепятся к белой стене, ограждение сделано из стекла. Под маршем осталась ниша.</p>
               </div>
+            <span class="portfolio-link">Больше работ в Instagram ↗</span>
             </div>
           </a>
           <p class="visually-hidden" data-slide-status aria-live="polite"></p>
@@ -218,7 +208,7 @@
                 <button class="accordion__trigger" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">С чего начать ремонт?</button>
               </h3>
               <div class="accordion__panel" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
-                <div class="accordion__body"><p>Напишите нам в Instagram и пришлите планировку или фото квартиры. Дальше обсудим ваши задачи и исходные материалы.</p></div>
+                <div class="accordion__body"><p><a data-link="phone" href="#">Позвоните нам</a> или <a href="#contacts">напишите в удобный мессенджер</a>. Если есть планировка или фотографии квартиры, пришлите их нам. Обсудим ваши пожелания и подскажем, с чего начать ремонт.</p></div>
               </div>
             </div>
           </div>
@@ -230,40 +220,37 @@
           <h2 class="section-title" id="contacts-title">Обсудим <span class="accent">ваш ремонт</span></h2>
 
           <div class="contact-hub">
-            <a class="ig-card" data-link="instagram-direct" href="#">
-              <svg class="ig-card__icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>
-              <span class="ig-card__body">
-                <span class="ig-card__title">Напишите нам в Instagram</span>
-                <span class="ig-card__text">Пришлите в Direct планировку или фото квартиры и коротко опишите, что хотите изменить.</span>
-                <span class="ig-card__cta">Открыть Direct <span aria-hidden="true">↗</span></span>
-              </span>
-            </a>
-
+            <div class="message-card">
+              <svg class="message-card__icon" aria-hidden="true"><use href="#i-message"/></svg>
+              <div class="message-card__body">
+                <h3 class="message-card__title">Напишите нам в удобный мессенджер</h3>
+                <p class="message-card__text">Пришлите планировку или фото квартиры и коротко расскажите, что хотите изменить. Обсудим ваши задачи и ответим на вопросы.</p>
+                <div class="channels">
+                  <a class="message-card__cta" data-link="telegram" href="#" hidden aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>Telegram</a>
+                  <a class="message-card__cta" data-link="whatsapp" href="#" hidden aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                  <a class="message-card__cta" data-link="max" href="#" hidden aria-label="MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg>MAX</a>
+                </div>
+              </div>
+            </div>
             <h3 class="visually-hidden">Другие контакты</h3>
             <ul class="contact-list">
-              <li>
-                <a class="contact-list__link" data-link="telegram" href="#">
-                  <span class="contact-list__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-telegram"/></svg></span>
-                  <span><span class="contact-list__label">Telegram</span><span class="contact-list__value">Написать сообщение</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="contact-list__link" data-link="max" href="#">
-                  <span class="contact-list__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-max"/></svg></span>
-                  <span><span class="contact-list__label">MAX</span><span class="contact-list__value">Написать сообщение</span></span>
-                </a>
-              </li>
-              <li>
-                <a class="contact-list__link" data-link="phone" href="#">
-                  <span class="contact-list__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-phone"/></svg></span>
-                  <span><span class="contact-list__label">Телефон</span><span class="contact-list__value" data-phone-text>+7 (000) 000-00-00</span></span>
-                </a>
-              </li>
+              <li><a class="contact-list__link" data-link="phone" href="#">
+                <span class="contact-list__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>
+                <span><span class="contact-list__label">Телефон</span><span class="contact-list__value" data-phone-text>+7 (993) 317-45-83</span></span>
+              </a></li>
+              <li><a class="contact-list__link" data-link="email" href="#">
+                <span class="contact-list__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg></span>
+                <span><span class="contact-list__label">Электронная почта</span><span class="contact-list__value" data-email></span></span>
+              </a></li>
+              <li><a class="contact-list__link" data-link="instagram" href="#">
+                <span class="contact-list__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></span>
+                <span><span class="contact-list__label">Instagram</span><span class="contact-list__value">Смотреть наши работы ↗</span></span>
+              </a></li>
             </ul>
           </div>
 
           <p class="form__intro" id="form-intro"><strong class="form__intro-lead">Оставьте телефон для связи — получите подарок к вашему ремонту</strong></p>
-          <form class="form" data-form novalidate aria-labelledby="form-intro">
+          <form class="form" method="post" data-form novalidate aria-labelledby="form-intro">
             <div class="area">
               <fieldset class="area__picker">
                 <legend class="area__legend">Площадь квартиры</legend>
@@ -302,7 +289,8 @@
               <label class="field__label" for="f-phone">Телефон</label>
               <p class="field__error" id="f-phone-error" hidden></p>
             </div>
-            <button class="btn btn--wide form__submit" type="submit">Заказать звонок</button>
+            <button class="btn btn--wide form__submit" type="submit">Подготовить письмо</button>
+            <p class="mail-note">Откроется черновик письма. Чтобы заказать звонок, отправьте его из почтового приложения. Или <a data-link="phone" href="#">позвоните нам</a>.</p>
             <p class="form__status" data-form-status role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -317,17 +305,19 @@
           <img src="assets/logo.png" alt="" width="780" height="364" loading="lazy">
         </a>
         <span class="footer__sep" aria-hidden="true"></span>
-        <a class="footer__phone" data-link="phone" href="#"><span data-phone-text>+7 (000) 000-00-00</span></a>
+        <a class="footer__phone" data-link="phone" href="#"><span data-phone-text>+7 (993) 317-45-83</span></a>
       </div>
+      <div class="footer__row">Ремонт квартир в Краснодаре</div>
+      <div class="footer__row"><a class="footer__social-link" data-link="email" data-email href="#"></a></div>
       <div class="footer__row footer__social">
-        <a class="footer__social-link footer__social-link--accent" data-link="instagram" href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Instagram <span aria-hidden="true">↗</span></a>
-        <span class="footer__sep" aria-hidden="true"></span>
-        <a class="footer__social-link" data-link="telegram" href="#"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>Telegram <span aria-hidden="true">↗</span></a>
+        <a class="footer__social-link" data-link="telegram" href="#" hidden aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>Telegram</a>
+        <a class="footer__social-link" data-link="whatsapp" href="#" hidden aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+        <a class="footer__social-link" data-link="max" href="#" hidden aria-label="MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg>MAX</a>
+        <a class="footer__social-link" data-link="instagram" href="#">Работы в Instagram ↗</a>
       </div>
     </div>
   </footer>
 
-  <p class="visually-hidden" id="demo-link-note">Демонстрационная ссылка: адрес ещё не задан.</p>
   <div class="wheel" data-wheel hidden>
     <div class="wheel__dialog" role="dialog" aria-modal="true" aria-labelledby="wheel-heading" tabindex="-1">
       <p class="wheel__area" data-wheel-area></p>
@@ -345,8 +335,7 @@
     </div>
   </div>
 
-  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
