@@ -50,6 +50,39 @@ const SITE_CONFIG = {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 
+  const owner = window.OLRIGHT_OWNER || {};
+  const business = document.querySelector('.business');
+  const fields = {
+    inn: 'ИНН', ogrnip: 'ОГРНИП', registrationDate: 'Дата регистрации',
+    registrar: 'Регистрирующий орган', address: 'Адрес', hours: 'Режим работы',
+    license: 'Лицензия'
+  };
+  if (owner.fullName) {
+    for (const [key,label] of Object.entries(fields)) {
+      if (!owner[key]) continue;
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      dd.textContent = owner[key];
+      business.querySelector('dl').append(dt,dd);
+    }
+    business.hidden = !business.querySelector('dt');
+    const ownerLabel = document.querySelector('[data-owner]');
+    ownerLabel.textContent = 'ИП ' + owner.fullName;
+    ownerLabel.hidden = false;
+  }
+  document.querySelectorAll('[data-doc]').forEach(a => {
+    const url = owner[a.dataset.doc];
+    if (url) { a.href = url; a.hidden = false; }
+  });
+  const online = Boolean(owner.fullName && owner.policy && owner.consent &&
+    owner.version && /^https:\/\//.test(owner.endpoint));
+  if (online) {
+    document.querySelector('.legal-note').hidden = false;
+    document.querySelector('.mail-note').hidden = true;
+    document.querySelector('.form__submit').textContent = 'Заказать звонок';
+  }
+
   const contacts = {
     phone: 'tel:' + SITE_CONFIG.phone.replace(/[^+0-9]/g, ''),
     email: 'mailto:' + SITE_CONFIG.email,
@@ -495,7 +528,7 @@ const SITE_CONFIG = {
     if (!validatePhone()) phoneInput.value = formatPhone(phoneDigits(phoneInput.value));
   });
 
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     triedSubmit = true;
     status.className = 'form__status';
@@ -516,6 +549,33 @@ const SITE_CONFIG = {
     if (area) {
       data.area = area;
       if (won && won.area === area) data.gift = won.title;
+    }
+
+    if (online) {
+      if (!form.elements.consent.checked) {
+        status.textContent = 'Для отправки заявки подтвердите согласие на обработку данных.';
+        form.elements.consent.focus();
+        return;
+      }
+      const button = form.querySelector('[type=submit]');
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = 'Отправляем заявку…';
+      try {
+        const response = await fetch(owner.endpoint, {
+          method: 'POST', credentials: 'omit', redirect: 'error',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({...data, consent:true, version:owner.version}),
+          signal: AbortSignal.timeout(12000)
+        });
+        if (!response.ok || !(await response.json()).ok) throw new Error();
+        form.reset();
+        triedSubmit = false;
+        status.textContent = 'Заявка принята. Мы вам перезвоним.';
+      } catch {
+        status.textContent = 'Не удалось подтвердить отправку. Позвоните нам по номеру ' + SITE_CONFIG.phone + '.';
+      } finally { button.disabled = false; }
+      return;
     }
 
     const lines = ['Здравствуйте! Перезвоните мне, пожалуйста.', data.name, data.phone];

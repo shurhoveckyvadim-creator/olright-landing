@@ -7,9 +7,9 @@
   <meta name="description" content="ОЛ’РАЙТ — команда по ремонту квартир в Краснодаре. Посмотрите наши работы, обсудите планировку и закажите обратный звонок.">
   <meta name="theme-color" content="#0d0c0b">
   <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="navy.css?v=10">
+  <link rel="stylesheet" href="navy.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -249,7 +249,7 @@
             </ul>
           </div>
 
-          <p class="form__intro" id="form-intro"><strong class="form__intro-lead">Оставьте телефон для связи — получите подарок к вашему ремонту</strong></p>
+          <p class="form__intro" id="form-intro"><strong class="form__intro-lead">Получите подарок к вашему ремонту</strong></p>
           <form class="form" method="post" data-form novalidate aria-labelledby="form-intro">
             <div class="area">
               <fieldset class="area__picker">
@@ -289,6 +289,10 @@
               <label class="field__label" for="f-phone">Телефон</label>
               <p class="field__error" id="f-phone-error" hidden></p>
             </div>
+            <div class="legal-note" hidden>
+              <label><input type="checkbox" name="consent"> Даю <a data-doc="consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a></label>
+              <a data-doc="policy" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+            </div>
             <button class="btn btn--wide form__submit" type="submit">Подготовить письмо</button>
             <p class="mail-note">Откроется черновик письма. Чтобы заказать звонок, отправьте его из почтового приложения. Или <a data-link="phone" href="#">позвоните нам</a>.</p>
             <p class="form__status" data-form-status role="status" aria-live="polite"></p>
@@ -300,21 +304,14 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <div class="footer__row">
-        <a class="logo logo--footer" href="#top" aria-label="ОЛ’РАЙТ — в начало страницы">
-          <img src="assets/logo.png" alt="" width="780" height="364" loading="lazy">
-        </a>
-        <span class="footer__sep" aria-hidden="true"></span>
-        <a class="footer__phone" data-link="phone" href="#"><span data-phone-text>+7 (993) 317-45-83</span></a>
-      </div>
-      <div class="footer__row">Ремонт квартир в Краснодаре</div>
-      <div class="footer__row"><a class="footer__social-link" data-link="email" data-email href="#"></a></div>
-      <div class="footer__row footer__social">
-        <a class="footer__social-link" data-link="telegram" href="#" hidden aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>Telegram</a>
-        <a class="footer__social-link" data-link="whatsapp" href="#" hidden aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-        <a class="footer__social-link" data-link="max" href="#" hidden aria-label="MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg>MAX</a>
-        <a class="footer__social-link" data-link="instagram" href="#">Работы в Instagram ↗</a>
-      </div>
+      <span class="footer__brand">© ОЛ’РАЙТ</span>
+      <span data-owner hidden></span>
+      <details class="business" hidden>
+        <summary>Реквизиты ИП</summary>
+        <dl></dl>
+      </details>
+      <a data-doc="policy" hidden>Политика обработки персональных данных</a>
+      <a href="#top" class="footer__top">Наверх ↑</a>
     </div>
   </footer>
 
@@ -336,6 +333,7 @@
   </div>
 
 
-  <script src="script.js?v=10"></script>
+  <script src="owner.js?v=11"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
