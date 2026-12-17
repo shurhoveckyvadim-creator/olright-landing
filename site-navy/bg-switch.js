@@ -1,11 +1,11 @@
 /* ВРЕМЕННО, ТОЛЬКО ДЛЯ ПОКАЗА ЗАКАЗЧИКУ.
-   Кнопка выбора цвета фона в шапке: 1 — угольный (как сейчас), 2–5 — цветные варианты (6-й, светлый, не добавлен).
+   Кнопка выбора цвета фона в настройках предпросмотра: 1 — угольный (как сейчас), 2–5 — цветные варианты (6-й, светлый, не добавлен).
    Перед выкладкой на общий сервер: удалить этот файл и строку
    <script src="bg-switch.js"></script> в index.html. Больше ничего не трогать. */
 (function () {
   'use strict';
 
-  var KEY = 'olright-demo-bg';
+  var KEY = 'olright-navy-demo-bg';
   // c — оттенки темы (r,g,b): bg — фон, dark/darker/panel/light/status — подложки, segB/win — сектор колеса
   var OPTIONS = [
     { id: 'coal', name: 'Угольный', note: '1 — как сейчас', color: '#0d0c0b' },
@@ -55,22 +55,22 @@
   }
 
   // Ставим фон сразу, до отрисовки, чтобы не было вспышки после перезагрузки
-  var current = IDS.indexOf(read()) !== -1 ? read() : 'coal';
+  var stored = read();
+  var current = IDS.indexOf(stored) !== -1 ? stored : 'navy';
   root.setAttribute('data-bg', current);
 
   var css = [
     /* --- Цветные темы: перекрашиваем фон и все тёмные подложки --- */
     OPTIONS.filter(function (o) { return o.c; }).map(themeCss).join('\n'),
-    '.bgdemo-tint{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .35s ease}',
+    '.bgdemo-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .35s ease}',
 
-    /* --- Сама кнопка: по центру между логотипом и контактами --- */
-    '.bgdemo{position:relative;flex:none;margin-left:auto}',
+    '.bgdemo{position:relative;flex:none}',
     '.bgdemo__btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 8px;border:1px solid var(--line-strong);border-radius:20px;background:rgba(0,0,0,.25);color:var(--text-strong);font-size:14px;line-height:1;cursor:pointer;white-space:nowrap;transition:border-color .2s ease}',
     '.bgdemo__btn:hover,.bgdemo__btn[aria-expanded="true"]{border-color:var(--accent)}',
     '.bgdemo__dot{display:block;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:conic-gradient(#0d0c0b 0 72deg,#16233a 0 144deg,#2a1a12 0 216deg,#182219 0 288deg,#123a66 0);flex:none}',
     '.bgdemo__caret{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}',
     '.bgdemo__btn[aria-expanded="true"] .bgdemo__caret{transform:translateY(2px) rotate(-135deg)}',
-    '.bgdemo__menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:236px;margin:0;padding:6px;list-style:none;border:1px solid var(--line-strong);border-radius:10px;background:rgba(20,20,22,.97);box-shadow:0 18px 36px rgba(0,0,0,.5);z-index:40}',
+    '.bgdemo__menu{position:absolute;top:calc(100% + 8px);left:0;min-width:236px;margin:0;padding:6px;list-style:none;border:1px solid var(--line-strong);border-radius:10px;background:rgba(20,20,22,.97);box-shadow:0 18px 36px rgba(0,0,0,.5);z-index:40}',
     '.bgdemo__menu[hidden]{display:none}',
     '.bgdemo__title{padding:6px 10px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}',
     '.bgdemo__opt{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;border-radius:6px;background:none;color:var(--text-strong);text-align:left;cursor:pointer}',
@@ -81,9 +81,7 @@
     '.bgdemo__txt small{font-size:12px;color:var(--text-muted)}',
     '.bgdemo__check{margin-left:auto;color:var(--accent);visibility:hidden}',
     '.bgdemo__opt[aria-checked="true"] .bgdemo__check{visibility:visible}',
-    /* На телефоне места мало: оставляем только кружок со стрелкой */
-    /* На телефоне кнопка уходит под логотип, слева — шапка остаётся свободной */
-    '@media (max-width:479px){.header__inner{position:relative}.bgdemo{position:absolute;left:var(--pad);top:calc(100% - 2px);margin:0}.bgdemo__btn{height:34px;padding:0 10px 0 6px;gap:6px;font-size:13px;background:rgba(0,0,0,.45)}.bgdemo__dot{width:20px;height:20px}.bgdemo__menu{left:0;transform:none}.bgdemo{transition:opacity .2s ease,visibility .2s}.header.is-scrolled .bgdemo{opacity:0;visibility:hidden}}'
+    '.bgdemo__btn{min-height:44px;height:auto;padding-block:6px;border-radius:var(--radius)}'
   ].join('\n');
 
   var style = document.createElement('style');
@@ -105,16 +103,16 @@
     if (backdrop) {
       var tint = document.createElement('div');
       tint.className = 'bgdemo-tint';
-      backdrop.appendChild(tint);
+      backdrop.insertBefore(tint, backdrop.querySelector('.backdrop__plan'));
     }
 
-    var logo = document.querySelector('.header__inner .logo');
-    if (!logo) return;
+    var controls = document.querySelector('[data-preview-controls]');
+    if (!controls) return;
 
     var wrap = document.createElement('div');
     wrap.className = 'bgdemo';
     wrap.innerHTML =
-      '<button class="bgdemo__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bgdemo-menu" aria-label="Выбор цвета фона">' +
+      '<button class="bgdemo__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bgdemo-menu" aria-label="Выбор цвета фона" title="Цвет фона">' +
         '<span class="bgdemo__dot" aria-hidden="true"></span>' +
         '<span class="bgdemo__label">Цвет фона</span>' +
         '<span class="bgdemo__caret" aria-hidden="true"></span>' +
@@ -129,7 +127,7 @@
           '</button>';
         }).join('') +
       '</div>';
-    logo.insertAdjacentElement('afterend', wrap);
+    controls.prepend(wrap);
 
     var btn = wrap.querySelector('.bgdemo__btn');
     var menu = wrap.querySelector('.bgdemo__menu');

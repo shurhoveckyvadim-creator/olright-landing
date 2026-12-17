@@ -30,7 +30,7 @@ const SITE_CONFIG = {
   //   title  — название подарка в карточке и в заявке
   //   text   — пояснение под названием
   //   weight — «вес» шанса: 2 выпадает вдвое чаще, чем 1; 0 — не выпадает никогда
-  // Попытка одна: результат запоминается в браузере (ключ 'olright-gift').
+  // Попытка одна: результат запоминается в браузере (ключ 'olright-navy-gift').
   // ВРЕМЕННЫЕ тексты: заменить на согласованные с заказчиком.
   gifts: {
     'до 30 м²': [
@@ -443,7 +443,7 @@ const SITE_CONFIG = {
   let triedSubmit = false;
 
   /* Площадь (необязательно) и колесо подарков: одна попытка, результат закрепляется */
-  const GIFT_KEY = 'olright-gift';
+  const GIFT_KEY = 'olright-navy-gift';
   const areaBox = form.querySelector('.area');
   const areaInputs = Array.prototype.slice.call(form.querySelectorAll('input[name="area"]'));
   const gift = form.querySelector('[data-gift]');
