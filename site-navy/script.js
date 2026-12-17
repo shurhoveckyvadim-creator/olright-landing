@@ -1,4 +1,5 @@
 const SITE_CONFIG = {
+  wheelEnabled: false, // true — вернуть акцию и колесо подарков
   phone: '+7 (993) 317-45-83',
   email: 'ol.right.krd@yandex.ru',
   telegram: 'https://t.me/+79933174583',
@@ -73,7 +74,9 @@ const SITE_CONFIG = {
   }
   document.querySelectorAll('[data-doc]').forEach(a => {
     const url = owner[a.dataset.doc];
-    if (url) { a.href = url; a.hidden = false; }
+    if (!url) { a.remove(); return; }
+    a.href = url;
+    a.hidden = false;
   });
   const online = Boolean(owner.fullName && owner.policy && owner.consent &&
     owner.version && /^https:\/\//.test(owner.endpoint));
@@ -299,7 +302,11 @@ const SITE_CONFIG = {
     try { localStorage.setItem(GIFT_KEY, JSON.stringify(v)); } catch (e) { /* приватный режим */ }
   }
 
-  let won = readWon();
+  const wheelEnabled = SITE_CONFIG.wheelEnabled;
+  document.querySelector('.promo').hidden = !wheelEnabled;
+  document.querySelector('[data-gift-intro]').hidden = !wheelEnabled;
+  document.querySelector('[data-callback-intro]').hidden = wheelEnabled;
+  let won = wheelEnabled ? readWon() : null;
 
   function pickIndex(list) {
     const weights = list.map(function (g) { return g.weight == null ? 1 : Math.max(0, g.weight); });
@@ -451,7 +458,7 @@ const SITE_CONFIG = {
   }
 
   form.addEventListener('change', function (e) {
-    if (e.target.name !== 'area') return;
+    if (!wheelEnabled || e.target.name !== 'area') return;
     if (won) { applyWon(); return; } // попытка уже была
     prepareWheel(e.target.value);
   });

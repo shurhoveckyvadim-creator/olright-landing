@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shurhoveckyvadim-creator.github.io/olright-landing/sitemap.xml
