@@ -69,7 +69,7 @@ const SITE_CONFIG = {
     }
     business.hidden = !business.querySelector('dt');
     const ownerLabel = document.querySelector('[data-owner]');
-    ownerLabel.textContent = 'Самозанятый ' + owner.fullName;
+    ownerLabel.textContent = owner.fullName;
     ownerLabel.hidden = false;
   }
   document.querySelectorAll('[data-doc]').forEach(a => {
@@ -80,9 +80,9 @@ const SITE_CONFIG = {
   });
   const online = Boolean(owner.fullName && owner.policy && owner.consent &&
     owner.version && /^https:\/\//.test(owner.endpoint));
+  document.querySelector('.mail-note').hidden = online;
   if (online) {
     document.querySelector('.legal-note').hidden = false;
-    document.querySelector('.mail-note').hidden = true;
     document.querySelector('.form__submit').textContent = 'Заказать звонок';
   }
 
