@@ -54,8 +54,8 @@ const SITE_CONFIG = {
   const owner = window.OLRIGHT_OWNER || {};
   const business = document.querySelector('.business');
   const fields = {
-    inn: 'ИНН', ogrnip: 'ОГРНИП', registrationDate: 'Дата регистрации',
-    registrar: 'Регистрирующий орган', address: 'Адрес', hours: 'Режим работы',
+    inn: 'ИНН',
+    address: 'Адрес', hours: 'Режим работы',
     license: 'Лицензия'
   };
   if (owner.fullName) {
@@ -69,7 +69,7 @@ const SITE_CONFIG = {
     }
     business.hidden = !business.querySelector('dt');
     const ownerLabel = document.querySelector('[data-owner]');
-    ownerLabel.textContent = 'ИП ' + owner.fullName;
+    ownerLabel.textContent = 'Самозанятый ' + owner.fullName;
     ownerLabel.hidden = false;
   }
   document.querySelectorAll('[data-doc]').forEach(a => {
@@ -492,7 +492,7 @@ const SITE_CONFIG = {
   }
 
   function validateName() {
-    const v = nameInput.value.trim();
+    const v = nameInput.value.trim().replace(/\s+/g, ' ');
     if (!v) return 'Введите имя.';
     if (v.length < 2) return 'Имя слишком короткое.';
     if (!/^[A-Za-zА-Яа-яЁё\s'’-]+$/.test(v)) return 'Используйте только буквы, пробел или дефис.';
@@ -551,7 +551,7 @@ const SITE_CONFIG = {
       return;
     }
 
-    const data = { name: nameInput.value.trim(), phone: formatPhone(phoneDigits(phoneInput.value)) };
+    const data = { name: nameInput.value.trim().replace(/\s+/g, ' '), phone: formatPhone(phoneDigits(phoneInput.value)) };
     const area = selectedArea();
     if (area) {
       data.area = area;
@@ -575,7 +575,11 @@ const SITE_CONFIG = {
           body: JSON.stringify({...data, consent:true, version:owner.version}),
           signal: AbortSignal.timeout(12000)
         });
-        if (!response.ok || !(await response.json()).ok) throw new Error();
+        if (response.status === 429) {
+          status.textContent = 'Слишком много попыток. Подождите минуту или позвоните нам по номеру ' + SITE_CONFIG.phone + '.';
+          return;
+        }
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
         form.reset();
         triedSubmit = false;
         status.textContent = 'Заявка принята. Мы вам перезвоним.';
