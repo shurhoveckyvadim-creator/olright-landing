@@ -146,21 +146,15 @@ const SITE_CONFIG = {
 
   /* ---------------- Слайдер «Наши работы» ---------------- */
 
-  // Тексты подписей — в index.html (.gallery__panel); здесь ключи постов и названия для доступных подписей
-  const SLIDES = [
-    { key: 'kitchen', title: 'Кухня в глубине гостиной' },
-    { key: 'living', title: 'Кухня-гостиная с открытой лестницей' },
-    { key: 'stair', title: 'Деревянные ступени и стекло' }
-  ];
-
   const gallery = document.querySelector('[data-gallery]');
   const stage = gallery.querySelector('[data-stage]');
   const cards = Array.prototype.slice.call(gallery.querySelectorAll('[data-card]'));
   const dots = Array.prototype.slice.call(gallery.querySelectorAll('[data-dot]'));
   const panels = Array.prototype.slice.call(gallery.querySelectorAll('[data-panel]'));
   const slideStatus = gallery.querySelector('[data-slide-status]');
-  const n = SLIDES.length;
-  let active = 1; // в центре — living-room.jpg
+  const titles = panels.map(panel => panel.querySelector('.gallery__title').firstChild.textContent.trim());
+  const n = cards.length;
+  let active = 1;
 
   function renderSlider(fromUser) {
     cards.forEach(function (card, i) {
@@ -170,11 +164,11 @@ const SITE_CONFIG = {
       card.classList.toggle('is-left', pos === 2);
       if (pos === 0) {
         card.setAttribute('aria-current', 'true');
-        card.setAttribute('aria-label', 'Текущее фото: ' + SLIDES[i].title);
+        card.setAttribute('aria-label', 'Текущее фото: ' + titles[i]);
         card.tabIndex = -1;
       } else {
         card.removeAttribute('aria-current');
-        card.setAttribute('aria-label', 'Показать фото: ' + SLIDES[i].title);
+        card.setAttribute('aria-label', 'Показать фото: ' + titles[i]);
         card.tabIndex = 0;
       }
     });
@@ -186,8 +180,7 @@ const SITE_CONFIG = {
     panels.forEach(function (panel, i) {
       panel.classList.toggle('is-active', i === active);
     });
-    const slide = SLIDES[active];
-    if (fromUser) slideStatus.textContent = 'Фото ' + (active + 1) + ' из ' + n + ': ' + slide.title;
+    if (fromUser) slideStatus.textContent = 'Фото ' + (active + 1) + ' из ' + n + ': ' + titles[active];
   }
 
   function goTo(index) {

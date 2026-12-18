@@ -113,7 +113,26 @@
   font-size: clamp(34px, 5vw, 68px);
   letter-spacing: -0.035em;
 }
+.gallery__stage { height: calc(var(--slide-w) * .75); }
 .gallery__card { border-radius: 10px; }
+.hero__project, .gallery__card {
+  overflow: hidden;
+  container-type: inline-size;
+}
+.hero__project img, .gallery__card img {
+  border-radius: 0;
+  filter: brightness(var(--exposure, 1.15)) contrast(.97) saturate(.94);
+  transform: perspective(200cqw) rotateX(var(--tilt, 0deg)) rotate(var(--roll, 0deg)) scale(var(--zoom, 1.02));
+}
+.photo-room {
+  --tilt: 5deg;
+  --roll: .22deg;
+  --zoom: 1.038;
+  object-position: 58% 10%;
+}
+.photo-shower { --exposure: 1.09; --roll: -.25deg; --tilt: -2deg; }
+.photo-ceiling { --exposure: 1.08; --roll: -.55deg; --tilt: -1deg; }
+.photo-hall { --exposure: 1.07; --roll: -.5deg; --tilt: -2deg; }
 .gallery__caption {
   width: min(100%, 590px);
   padding: clamp(18px, 2.6vw, 30px);
