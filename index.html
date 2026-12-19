@@ -27,16 +27,18 @@
     ym(115212182, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
   </script>
   <!-- /Yandex.Metrika counter -->
+  <!-- Метатеги подтверждения Яндекс Вебмастера и Google Search Console добавлять здесь, если не используется DNS. -->
   <meta name="yandex-verification" content="e3e94ef19a2cb725" />
-  <title>Ремонт квартир в Краснодаре — ОЛ’РАЙТ</title>
-  <meta name="description" content="Ремонт квартир в Краснодаре по договору. Посмотрите работы команды ОЛ’РАЙТ, пришлите планировку или фотографии квартиры, чтобы обсудить смету и сроки.">
+  <title>Ремонт квартир под ключ в Краснодаре — ОЛ’РАЙТ</title>
+  <meta name="description" content="Ремонт квартир под ключ в Краснодаре по договору с гарантией. Посмотрите наши работы, узнайте, как рассчитывается стоимость, и пришлите планировку для сметы.">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#0d0c0b">
   <link rel="canonical" href="https://olright.ru/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="ОЛ’РАЙТ">
-  <meta property="og:title" content="Ремонт квартир в Краснодаре — ОЛ’РАЙТ">
-  <meta property="og:description" content="Посмотрите наши работы и пришлите планировку квартиры, чтобы обсудить смету и сроки ремонта.">
+  <meta property="og:title" content="Ремонт квартир под ключ в Краснодаре — ОЛ’РАЙТ">
+  <meta property="og:description" content="Ремонт квартир под ключ в Краснодаре по договору с гарантией. Посмотрите наши работы, узнайте, как рассчитывается стоимость, и пришлите планировку для сметы.">
   <meta property="og:url" content="https://olright.ru/">
   <meta property="og:image" content="https://olright.ru/site-navy/assets/olright-universal.png">
   <meta property="og:image:width" content="1200">
@@ -49,19 +51,65 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "@id": "https://olright.ru/#business",
-    "name": "ОЛ’РАЙТ",
-    "url": "https://olright.ru/",
-    "image": "https://olright.ru/site-navy/assets/krd-room-1600.webp",
-    "logo": "https://olright.ru/site-navy/assets/logo.png",
-    "telephone": "+79933174583",
-    "email": "ol.right.krd@yandex.ru",
-    "areaServed": {"@type": "City", "name": "Краснодар"},
-    "makesOffer": {
-      "@type": "Offer",
-      "itemOffered": {"@type": "Service", "name": "Ремонт квартир"}
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://olright.ru/#website",
+        "url": "https://olright.ru/",
+        "name": "ОЛ’РАЙТ",
+        "alternateName": "OLRIGHT",
+        "inLanguage": "ru",
+        "publisher": {"@id": "https://olright.ru/#business"}
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://olright.ru/#webpage",
+        "url": "https://olright.ru/",
+        "name": "Ремонт квартир под ключ в Краснодаре — ОЛ’РАЙТ",
+        "inLanguage": "ru",
+        "isPartOf": {"@id": "https://olright.ru/#website"},
+        "mainEntity": {"@id": "https://olright.ru/#service"},
+        "about": {"@id": "https://olright.ru/#business"},
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://olright.ru/site-navy/assets/krd-room-1600.webp",
+          "width": 1600,
+          "height": 1200
+        }
+      },
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://olright.ru/#business",
+        "name": "ОЛ’РАЙТ",
+        "url": "https://olright.ru/",
+        "image": "https://olright.ru/site-navy/assets/krd-room-1600.webp",
+        "logo": "https://olright.ru/site-navy/assets/logo.png",
+        "telephone": "+79933174583",
+        "email": "ol.right.krd@yandex.ru",
+        "areaServed": {
+          "@type": "City",
+          "name": "Краснодар"
+        },
+        "makesOffer": {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Ремонт квартир под ключ",
+            "@id": "https://olright.ru/#service",
+            "serviceType": "Ремонт квартир под ключ",
+            "areaServed": {
+              "@type": "City",
+              "name": "Краснодар"
+            },
+            "provider": {"@id": "https://olright.ru/#business"},
+            "url": "https://olright.ru/"
+          }
+        },
+        "sameAs": [
+          "https://www.instagram.com/olright_krd/"
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preload" href="site-navy/assets/fonts/RobotoCondensed-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -126,8 +174,8 @@
         <img src="site-navy/assets/logo.webp" alt="" width="390" height="182">
       </a>
       <div class="header__contacts">
-          <a class="social-icon" data-link="telegram" href="#" hidden aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a>
-          <a class="social-icon" data-link="whatsapp" href="#" hidden aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
+          <a class="social-icon" data-link="telegram" href="https://t.me/+79933174583" aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a>
+          <a class="social-icon" data-link="whatsapp" href="https://wa.me/79933174583" aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
           <a class="social-icon" data-link="max" href="#" hidden aria-label="MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></a>
         <a class="header__phone" data-link="phone" href="tel:+79933174583">
           <svg class="icon icon--phone" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
@@ -145,7 +193,7 @@
         <li><a class="menu__link" href="#details">Наши работы</a></li>
         <li><a class="menu__link" href="#faq">Частые вопросы</a></li>
         <li><a class="menu__link" href="#contacts">Связаться с нами</a></li>
-        <li><a class="menu__link menu__link--instagram" data-link="instagram" href="#">Наши работы в Instagram ↗</a></li>
+        <li><a class="menu__link menu__link--instagram" data-link="instagram" href="https://www.instagram.com/olright_krd/">Наши работы в Instagram ↗</a></li>
       </ul>
     </nav>
   </header>
@@ -157,7 +205,7 @@
           <h1 class="hero__title" id="hero-title">
             <span class="hero__title-line">Ремонт</span>
             <span class="hero__title-line hero__title-line--accent">квартир</span>
-            <span class="hero__city">в Краснодаре</span>
+            <span class="hero__city">под ключ в Краснодаре</span>
             <span class="visually-hidden"> — ОЛ’РАЙТ</span>
           </h1>
           <ul class="hero__benefits">
@@ -213,7 +261,7 @@
           </div>
 
           <!-- Подписи всех слайдов лежат в одной ячейке сетки: высота блока не прыгает при смене слайда -->
-          <a class="gallery__caption" data-link="instagram" href="#">
+          <a class="gallery__caption" data-link="instagram" href="https://www.instagram.com/olright_krd/">
             <div class="gallery__panels">
               <div class="gallery__panel" data-panel="0">
                 <h3 class="gallery__title">Душевая за стеклом <span class="gallery__arrow" aria-hidden="true">↗</span></h3>
@@ -293,8 +341,8 @@
                 <h3 class="message-card__title">Напишите нам в удобный мессенджер</h3>
                 <p class="message-card__text">Пришлите планировку или фото квартиры и коротко расскажите, что хотите изменить. Обсудим ваши задачи и ответим на вопросы.</p>
                 <div class="channels">
-                  <a class="message-card__cta" data-link="telegram" href="#" hidden aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>Telegram</a>
-                  <a class="message-card__cta" data-link="whatsapp" href="#" hidden aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                  <a class="message-card__cta" data-link="telegram" href="https://t.me/+79933174583" aria-label="Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>Telegram</a>
+                  <a class="message-card__cta" data-link="whatsapp" href="https://wa.me/79933174583" aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</a>
                   <a class="message-card__cta" data-link="max" href="#" hidden aria-label="MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg>MAX</a>
                 </div>
               </div>
@@ -309,7 +357,7 @@
                 <span class="contact-list__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg></span>
                 <span><span class="contact-list__label">Электронная почта</span><span class="contact-list__value" data-email>ol.right.krd@yandex.ru</span></span>
               </a></li>
-              <li><a class="contact-list__link" data-link="instagram" href="#">
+              <li><a class="contact-list__link" data-link="instagram" href="https://www.instagram.com/olright_krd/">
                 <span class="contact-list__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg></span>
                 <span><span class="contact-list__label">Instagram</span><span class="contact-list__value">Смотреть наши работы ↗</span></span>
               </a></li>
