@@ -1,6 +1,5 @@
 const SITE_CONFIG = {
-  // Указать после подключения и инициализации соответствующих счётчиков.
-  metrikaId: null,
+  metrikaId: 115212182,
   wheelEnabled: false, // true — вернуть акцию и колесо подарков
   phone: '+7 (993) 317-45-83',
   email: 'ol.right.krd@yandex.ru',
