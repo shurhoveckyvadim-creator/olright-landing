@@ -1,4 +1,6 @@
 const SITE_CONFIG = {
+  // Указать после подключения и инициализации соответствующих счётчиков.
+  metrikaId: null,
   wheelEnabled: false, // true — вернуть акцию и колесо подарков
   phone: '+7 (993) 317-45-83',
   email: 'ol.right.krd@yandex.ru',
@@ -234,6 +236,38 @@ const SITE_CONFIG = {
   /* ---------------- Форма ---------------- */
 
   const form = document.querySelector('[data-form]');
+
+  // Передаём только названия целей. Счётчики здесь не загружаются.
+  function trackGoal(name) {
+    try {
+      if (SITE_CONFIG.metrikaId && typeof window.ym === 'function') {
+        window.ym(SITE_CONFIG.metrikaId, 'reachGoal', name);
+      }
+    } catch { /* Сбой счётчика не должен влиять на заявку. */ }
+    try {
+      window.olrightGoogleEvent?.(name);
+    } catch { /* Аналитика необязательна для работы сайта. */ }
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || link.hidden) return;
+    if (link.hash === '#form-intro') trackGoal('callback_click');
+    if (['phone', 'telegram', 'whatsapp', 'max', 'email', 'instagram'].includes(link.dataset.link)) {
+      trackGoal(link.dataset.link + '_click');
+    }
+  }, true);
+  form.addEventListener('input', () => trackGoal('form_start'), { once: true });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.intersectionRatio >= 0.25)) {
+        observer.disconnect();
+        trackGoal('portfolio_view');
+      }
+    }, { threshold: 0.25 });
+    observer.observe(document.getElementById('details'));
+  }
+
   const status = form.querySelector('[data-form-status]');
   const nameInput = form.elements.name;
   const phoneInput = form.elements.phone;
@@ -351,6 +385,7 @@ const SITE_CONFIG = {
 
   function openWheel() {
     wheel.hidden = false;
+    trackGoal('wheel_open');
     document.documentElement.classList.add('is-wheel-open');
     wheelDialog.focus();
   }
@@ -419,6 +454,7 @@ const SITE_CONFIG = {
       setTimeout(function () {
         spinning = false;
         wheelState = 'done';
+        trackGoal('wheel_win');
         const segEl = wheelDisc.querySelector('[data-seg="' + i + '"]');
         if (segEl) segEl.classList.add('is-win');
         wheelHeading.textContent = 'Ваш подарок!';
@@ -555,6 +591,7 @@ const SITE_CONFIG = {
           return;
         }
         if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        trackGoal('lead_success');
         form.reset();
         triedSubmit = false;
         status.textContent = 'Заявка принята. Мы вам перезвоним.';
