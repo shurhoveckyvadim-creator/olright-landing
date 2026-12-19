@@ -171,7 +171,7 @@
   .hero__layout { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 12px; }
   .hero__title { font-size: clamp(48px, 14vw, 63px); }
   .hero__benefits li { font-size: 15px; }
-  .hero__project { min-height: 230px; aspect-ratio: 1.55; border-radius: 0 0 11px 11px; }
+  .hero__project { width: 100%; min-height: 230px; aspect-ratio: 1.55; border-radius: 0 0 11px 11px; }
   .hero__cta-button { width: 100%; }
 }
 
