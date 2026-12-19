@@ -52,26 +52,8 @@ const SITE_CONFIG = {
 
 
   const owner = window.OLRIGHT_OWNER || {};
-  const business = document.querySelector('.business');
-  const fields = {
-    inn: 'ИНН',
-    address: 'Адрес', hours: 'Режим работы',
-    license: 'Лицензия'
-  };
-  if (owner.fullName) {
-    for (const [key,label] of Object.entries(fields)) {
-      if (!owner[key]) continue;
-      const dt = document.createElement('dt');
-      const dd = document.createElement('dd');
-      dt.textContent = label;
-      dd.textContent = owner[key];
-      business.querySelector('dl').append(dt,dd);
-    }
-    business.hidden = !business.querySelector('dt');
-    const ownerLabel = document.querySelector('[data-owner]');
-    ownerLabel.textContent = owner.fullName;
-    ownerLabel.hidden = false;
-  }
+  document.querySelector('[data-owner]').textContent = owner.fullName || '';
+  document.querySelector('[data-inn]').textContent = owner.inn ? 'ИНН ' + owner.inn : '';
   document.querySelectorAll('[data-doc]').forEach(a => {
     const url = owner[a.dataset.doc];
     if (!url) { a.remove(); return; }
